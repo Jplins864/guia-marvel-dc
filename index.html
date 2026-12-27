@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ordem Suprema" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='50%25' stop-color='%23e5b85c'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='Georgia,serif' font-weight='bold' fill='%23fff'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <title>Ordem Suprema: Marvel &amp; DC — Guia Interativo &amp; Prefácios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elevated: #121722;
+      --bg-card: #161c2a;
+      --bg-card-hover: #1c2436;
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f1f5f9;
+      --text-secondary: #b7c2d6;
+      --text-muted: #7e8ba4;
+
+      --dc: #3b82f6;
+      --dc-soft: rgba(59, 130, 246, 0.15);
+      --dc-border: rgba(59, 130, 246, 0.42);
+      --marvel: #ef4444;
+      --marvel-soft: rgba(239, 68, 68, 0.15);
+      --marvel-border: rgba(239, 68, 68, 0.42);
+      --gold: #eab308;
+      --gold-accent: #e5b85c;
+      --gold-soft: rgba(229, 184, 92, 0.16);
+      --gold-border: rgba(229, 184, 92, 0.44);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f1e7;
+      --bg-elevated: #fcfaf4;
+      --bg-card: #ffffff;
+      --bg-card-hover: #faf6ec;
+      --bg-soft: rgba(24, 28, 37, 0.045);
+      --border: rgba(24, 28, 37, 0.1);
+      --border-strong: rgba(24, 28, 37, 0.2);
+      --text: #181c25;
+      --text-secondary: #3f4859;
+      --text-muted: #6b7485;
+
+      --dc: #1d4ed8;
+      --dc-soft: rgba(29, 78, 216, 0.1);
+      --dc-border: rgba(29, 78, 216, 0.35);
+      --marvel: #dc2626;
+      --marvel-soft: rgba(220, 38, 38, 0.1);
+      --marvel-border: rgba(220, 38, 38, 0.35);
+      --gold: #a16207;
+      --gold-accent: #9a6b12;
+      --gold-soft: rgba(161, 98, 7, 0.12);
+      --gold-border: rgba(161, 98, 7, 0.35);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.12);
+
+      --shadow: 0 10px 28px rgba(24, 28, 37, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    /* Ambient top gradient */
+    .top-glow {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 360px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 60% at 15% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 0%, rgba(239, 68, 68, 0.14), transparent 70%);
+      z-index: 0;
+    }
+    [data-theme="light"] .top-glow {
+      background:
+        radial-gradient(ellipse 50% 60% at 15% 0%, rgba(29, 78, 216, 0.07), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 0%, rgba(220, 38, 38, 0.07), transparent 70%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 22px 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 650px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-border);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #b91c1c);
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.09);
+      background: linear-gradient(135deg, #2563eb, #b91c1c);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-accent);
+    }
+    .btn-gold:hover {
+      background: rgba(229, 184, 92, 0.25);
+    }
+
+    .btn-success {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+
+    /* Progress Bar & Stats */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--dc), var(--gold-accent), var(--marvel));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-pill {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-pill .s-name {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .stat-pill .s-val {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .stat-dc .s-val { color: var(--dc); }
+    .stat-mv .s-val { color: var(--marvel); }
+    .stat-bn .s-val { color: var(--gold-accent); }
+    .stat-fav .s-val { color: var(--text); }
+
+    /* Next Read Spotlight */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--dc), var(--gold-accent), var(--marvel));
+    }
+    .spotlight-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+    }
+    .spotlight-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .spotlight-info { flex: 1 1 360px; }
+    .spotlight-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      line-height: 1.25;
+    }
+    .spotlight-meta {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .spotlight-quote {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .spotlight-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Filters Bar */
+    .filters-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+    }
+
+    .select-input {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .filter-pill.active-dc { background: var(--dc); color: #fff; border-color: var(--dc); }
+    .filter-pill.active-mv { background: var(--marvel); color: #fff; border-color: var(--marvel); }
+    .filter-pill.active-bn { background: var(--gold-accent); color: #111; border-color: var(--gold-accent); }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* Act Section */
+    .act-section {
+      margin-bottom: 32px;
+    }
+
+    .act-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 4px 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .act-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
+    }
+
+    .act-desc {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .act-progress {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Comic Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comic-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+    }
+    .comic-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .comic-card.pub-dc { border-left: 4px solid var(--dc); }
+    .comic-card.pub-mv { border-left: 4px solid var(--marvel); }
+    .comic-card.pub-bn { border-left: 4px solid var(--gold-accent); }
+
+    .comic-card.is-read {
+      opacity: 0.68;
+    }
+    .comic-card.is-read:hover { opacity: 0.92; }
+    .comic-card.is-read .card-title {
+      text-decoration: line-through;
+      text-decoration-color: var(--text-muted);
+    }
+    .comic-card.highlight-pulse {
+      animation: pulseCard 1.5s ease;
+    }
+    @keyframes pulseCard {
+      0% { box-shadow: 0 0 0 0 rgba(229, 184, 92, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(229, 184, 92, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 184, 92, 0); }
+    }
+
+    /* Left column: Order + Check */
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 50px;
+    }
+
+    .order-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .check-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .check-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .comic-card.is-read .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Middle column: Metadata */
+    .card-main {
+      min-width: 0;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+    .badge-dc { background: var(--dc-soft); color: var(--dc); border: 1px solid var(--dc-border); }
+    .badge-mv { background: var(--marvel-soft); color: var(--marvel); border: 1px solid var(--marvel-border); }
+    .badge-bn { background: var(--gold-soft); color: var(--gold-accent); border: 1px solid var(--gold-border); }
+    .badge-nucleus { background: var(--bg-soft); color: var(--text-secondary); border: 1px solid var(--border); }
+    .badge-prio-obrigatorio { background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-prio-recomendado { background: rgba(234, 179, 8, 0.12); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
+    .badge-prio-bonus { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    [data-theme="light"] .badge-prio-obrigatorio { color: #b91c1c; }
+    [data-theme="light"] .badge-prio-recomendado { color: #a16207; }
+    [data-theme="light"] .badge-prio-bonus { color: #15803d; }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--gold-accent); }
+
+    .card-en {
+      margin: 2px 0 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .card-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+
+    .issues-pill {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .card-prereqs {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+    .prereq-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .prereq-chip:hover { border-color: var(--gold-accent); color: var(--gold-accent); }
+    .prereq-chip.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    /* Right column: Actions */
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .card-mini-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover { border-color: var(--gold-border); color: var(--gold-accent); }
+    .icon-btn.fav-active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-accent);
+    }
+
+    .card-rating-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-stripe {
+      height: 5px;
+      width: 100%;
+    }
+    .stripe-dc { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+    .stripe-mv { background: linear-gradient(90deg, #b91c1c, #f87171); }
+    .stripe-bn { background: linear-gradient(90deg, #b45309, #facc15); }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      line-height: 1.2;
+    }
+
+    .modal-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--bg-card-hover); }
+
+    .modal-body {
+      padding: 22px 26px 26px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .epigraph-box {
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold-accent);
+      background: var(--gold-soft);
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 22px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--text);
+    }
+
+    .preface-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preface-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .preface-text {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+    .preface-text p {
+      margin: 0 0 16px;
+    }
+    .preface-text p:first-child::first-letter {
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.88;
+      padding-right: 10px;
+      padding-top: 4px;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .watch-box {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+    }
+    .watch-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+    }
+    .watch-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .personal-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.55rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 2px;
+      transition: transform 0.1s ease, color 0.12s ease;
+    }
+    .star-btn:hover { transform: scale(1.15); }
+    .star-btn.lit { color: var(--gold-accent); }
+
+    .note-input {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    .note-input:focus { outline: none; border-color: var(--gold-accent); }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 2000;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 720px) {
+      .container { padding: 14px 12px; }
+      .hero { padding: 18px 16px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .comic-card {
+        grid-template-columns: auto 1fr;
+        padding: 14px;
+      }
+      .card-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .modal-body { padding: 18px 18px 22px; }
+      .modal-header { padding: 16px 18px 12px; }
+      .modal-footer { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-glow"></div>
+
+  <div class="container">
+    <!-- Hero Dashboard -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="brand-eyebrow">Edição de Colecionador • Ordem Sequencial Unificada</div>
+          <h1>Ordem Suprema: Marvel &amp; DC</h1>
+          <p class="hero-subtitle">
+            73 obras essenciais na ordem exata de leitura — intercalando o melhor das duas editoras, com um <strong>Prefácio de Homenagem</strong> sem spoilers para acender a empolgação antes de abrir cada gibi.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="btnProfile" type="button" title="Trocar ou criar perfil de leitor">👤 Perfil</button>
+          <button class="btn btn-gold" id="btnShare" type="button" title="Copiar link limpo para compartilhar">🔗 Compartilhar</button>
+          <button class="btn" id="btnGlossary" type="button">📚 Glossário</button>
+          <button class="btn" id="btnBackup" type="button">💾 Backup</button>
+          <button class="btn" id="btnTheme" type="button" title="Alternar tema escuro/papel">☀️ Papel</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label" id="progressText">0 de 73 gibis concluídos</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-pill stat-dc">
+            <span class="s-name">DC Comics</span>
+            <span class="s-val" id="statDC">0 / 34</span>
+          </div>
+          <div class="stat-pill stat-mv">
+            <span class="s-name">Marvel</span>
+            <span class="s-val" id="statMV">0 / 34</span>
+          </div>
+          <div class="stat-pill stat-bn">
+            <span class="s-name">Bônus Atemporal</span>
+            <span class="s-val" id="statBN">0 / 5</span>
+          </div>
+          <div class="stat-pill stat-fav">
+            <span class="s-name">⭐ Favoritos</span>
+            <span class="s-val" id="statFav">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Next Reading Spotlight -->
+    <section class="spotlight" id="spotlight"></section>
+
+    <!-- Filters -->
+    <section class="filters-card" aria-label="Filtros de busca">
+      <div class="filters-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar por título (PT ou EN), herói, autor ou #número..." />
+        <select class="select-input" id="actFilter" aria-label="Filtrar por Ato">
+          <option value="all">Todos os Atos</option>
+          <option value="1">Ato 1 — O Despertar (01–12)</option>
+          <option value="2">Ato 2 — Obras-Primas (13–40)</option>
+          <option value="2.5">Interlúdio — Desconstrução (41–44)</option>
+          <option value="3">Ato 3 — Fases Longas (45–58)</option>
+          <option value="4">Ato 4 — Grandes Sagas (59–72)</option>
+          <option value="5">Epílogo — Além das Gigantes (73)</option>
+        </select>
+        <select class="select-input" id="prioFilter" aria-label="Filtrar por Prioridade">
+          <option value="all">Todas Prioridades</option>
+          <option value="obrigatorio">🔴 Obrigatório</option>
+          <option value="recomendado">🟡 Altamente Recomendado</option>
+          <option value="bonus">🟢 Bônus / Avançado</option>
+        </select>
+      </div>
+      <div class="filters-row" style="justify-content: space-between;">
+        <div class="pill-group" id="pubPills">
+          <button class="filter-pill active" data-pub="all" type="button">Todas</button>
+          <button class="filter-pill" data-pub="DC" type="button">DC</button>
+          <button class="filter-pill" data-pub="Marvel" type="button">Marvel</button>
+          <button class="filter-pill" data-pub="Bônus" type="button">Bônus</button>
+        </div>
+        <div class="pill-group" id="statusPills">
+          <button class="filter-pill active" data-status="all" type="button">Todos</button>
+          <button class="filter-pill" data-status="unread" type="button">Pendentes</button>
+          <button class="filter-pill" data-status="read" type="button">Lidos</button>
+          <button class="filter-pill" data-status="fav" type="button">⭐ Favoritos</button>
+        </div>
+      </div>
+      <div class="results-bar">
+        <span id="resultsCount">Mostrando 73 de 73 gibis</span>
+        <button class="btn" id="btnResetFilters" type="button" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem; display: none;">Limpar filtros</button>
+      </div>
+    </section>
+
+    <!-- Main Sequential List -->
+    <main id="listContainer"></main>
+  </div>
+
+  <!-- Preface Reader Modal -->
+  <div class="modal-backdrop" id="prefaceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-stripe" id="modalStripe"></div>
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="modalKicker"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Fechar prefácio">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="modal-meta-grid" id="modalMeta"></div>
+        <blockquote class="epigraph-box" id="modalEpigraph"></blockquote>
+        <div class="preface-label">Prefácio de Homenagem</div>
+        <div class="preface-text" id="modalPreface"></div>
+        <div class="watch-box">
+          <div class="watch-title">👁️ Sem Spoilers — O que observar ao ler</div>
+          <p class="watch-text" id="modalWatch"></p>
+        </div>
+        <div class="personal-box">
+          <div class="stars-row">
+            <span style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary);">Sua avaliação:</span>
+            <div id="modalStars" style="display:flex; gap:2px;"></div>
+            <button class="btn" id="modalFavBtn" type="button" style="margin-left:auto; min-height:36px; padding:6px 12px; font-size:0.82rem;">⭐ Favoritar</button>
+          </div>
+          <textarea class="note-input" id="modalNote" placeholder="Anote aqui sua impressão depois de ler (salvo automaticamente no navegador)..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrev" type="button">← Anterior</button>
+        <button class="btn btn-primary" id="modalToggleRead" type="button">✓ Marcar como Lido</button>
+        <button class="btn" id="modalNext" type="button">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal-stripe stripe-bn"></div>
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Guia Rápido de Sobrevivência</div>
+          <h2 class="modal-title">Glossário &amp; Dicas para Ler no Tablet</h2>
+        </div>
+        <button class="modal-close" id="glossaryClose" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="preface-text" style="font-family: var(--font-sans); font-size: 0.94rem; line-height: 1.65;">
+          <p style="margin-bottom:14px;"><strong>Run (Fase):</strong> Período em que um mesmo roteirista/artista comanda uma revista (ex.: <em>Demolidor por Bendis</em>). Nos quadrinhos, o <strong>autor</strong> importa muito mais do que o número #1.</p>
+          <p style="margin-bottom:14px;"><strong>Tie-in:</strong> Edições paralelas que se ligam a um grande evento. Quase sempre são opcionais — neste guia só listamos os tie-ins que realmente elevam a experiência.</p>
+          <p style="margin-bottom:14px;"><strong>Crise / Reboot (DC):</strong> De tempos em tempos a DC reorganiza sua cronologia. Não tente decorar datas: leia cada fase boa como um ciclo completo e curta a jornada.</p>
+          <p style="margin-bottom:14px;"><strong>Sliding Timescale (Marvel):</strong> A Marvel nunca deu um reboot total — tudo desde 1961 “aconteceu” nos últimos ~15 anos internos. Basta aceitar a convenção.</p>
+          <p style="margin-bottom:14px;"><strong>Elseworld / What If:</strong> Histórias fora da continuidade oficial (futuros alternativos ou realidades diferentes). Costumam ser algumas das melhores HQs já feitas.</p>
+          <div class="watch-box" style="margin-top: 14px;">
+            <div class="watch-title">📱 Dica para usar no Tablet e PC</div>
+            <p class="watch-text">Todo o seu progresso (lidos, favoritos, estrelas e anotações) fica salvo automaticamente neste navegador. Se quiser transferir seu progresso do PC para o tablet (ou fazer cópia de segurança), use o botão <strong>💾 Backup</strong> no topo para exportar/importar o arquivo JSON!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width: 540px;">
+      <div class="modal-stripe stripe-bn"></div>
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Progresso 100% Independente</div>
+          <h2 class="modal-title">Perfis de Leitura</h2>
+        </div>
+        <button class="modal-close" id="profileClose" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
+          Cada pessoa que abrir o link no próprio celular, tablet ou PC já tem progresso <strong>totalmente separado</strong> automaticamente. Se mais de uma pessoa usar o <strong>mesmo aparelho</strong>, crie um perfil abaixo!
+        </p>
+        <div id="profilesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <input class="search-input" id="newProfileInput" type="text" placeholder="Nome do novo perfil (ex: Meu Irmão)..." maxlength="32" />
+          <button class="btn btn-primary" id="btnAddProfile" type="button">+ Criar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-stripe stripe-dc"></div>
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Sincronização &amp; Segurança</div>
+          <h2 class="modal-title">Backup do Progresso</h2>
+        </div>
+        <button class="modal-close" id="backupClose" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <p style="margin:0; color:var(--text-secondary); font-size:0.92rem;">
+          Exporte um arquivo <code>.json</code> para guardar seu progresso ou levá-lo para o navegador do seu tablet.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="btnExportJson" type="button">⬇️ Baixar Backup (.json)</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆️ Importar Backup (.json)
+            <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+        <div style="margin-top:8px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:0.82rem; color:var(--text-muted);">Deseja recomeçar a lista do zero?</span>
+          <button class="btn" id="btnClearAll" type="button" style="color:#ef4444; border-color:rgba(239,68,68,0.4);">🗑️ Zerar Progresso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const COMICS = [{"order": 1, "id": "DC-01", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Universo DC / Liga da Justiça", "titlePt": "DC: A Nova Fronteira", "titleEn": "DC: The New Frontier", "year": "2004", "issues": "DC: The New Frontier #1–#6", "creators": "Darwyn Cooke", "priority": "obrigatorio", "prereqs": [], "epigraph": "“O mundo precisava olhar para cima novamente.”", "preface": ["Não existe porta de entrada mais mágica para o universo dos super-heróis do que abrir as páginas de DC: A Nova Fronteira. Escrita e desenhada inteiramente pelo genial Darwyn Cooke — um artista vindo da animação que dominava o traço limpo, elegante e cheio de alma dos anos 1950 —, esta obra é uma carta de amor monumental ao momento exato em que os quadrinhos deixaram de ser histórias isoladas da Segunda Guerra para se tornarem a grande mitologia moderna da Era Espacial.", "Ao longo de seis edições de tirar o fôlego, Cooke costura a Guerra Fria, o medo nuclear, o racismo e a corrida espacial com o nascimento dos maiores ícones da DC. Você vai ver um Batman que ainda assusta criminosos nas sombras, uma Mulher-Maravilha indomável, um jovem piloto chamado Hal Jordan antes de tocar o anel verde, o cientista Barry Allen descobrindo a velocidade e o próprio Superman tentando descobrir qual é o lugar da esperança em um mundo paranoico.", "Respire fundo antes de virar a primeira página: você não está apenas começando uma lista de leitura — está assistindo ao levantar das cortinas de um panteão inteiro. Quando chegar ao ato final, vai entender exatamente por que a DC sempre foi sobre luz contra a escuridão."], "watchFor": "Repare na paleta de cores retrô e na transição de atmosfera: a história começa cinza e paranoica como um filme noir dos anos 50 e explode em technicolor à medida que os heróis se unem."}, {"order": 2, "id": "MV-01", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Universo Marvel", "titlePt": "Marvels", "titleEn": "Marvels", "year": "1994", "issues": "Marvels #0–#4", "creators": "Kurt Busiek & Alex Ross", "priority": "obrigatorio", "prereqs": [], "epigraph": "“As maravilhas desceram dos céus — e nós ficamos aqui embaixo olhando para cima.”", "preface": ["Se DC: A Nova Fronteira te apresentou os deuses modernos, Marvels vai te colocar na calçada de Nova York olhando para o céu com uma câmera fotográfica na mão. Em 1994, Kurt Busiek e um então estreante Alex Ross fizeram algo que parecia impossível: recontaram décadas da história da Marvel não pelos olhos dos super-heróis, mas através de Phil Sheldon, um fotojornalista comum tentando criar sua família em um mundo subitamente invadido por seres impossíveis.", "Cada quadro de Alex Ross é uma pintura realista em guache que faz o Tocha Humana original brilhar como fogo de verdade, o Quarteto Fantástico parecer celebridades de carne e osso e os X-Men provocarem um medo real nas multidões. É aqui que você entende a diferença fundamental de DNA entre as duas editoras: enquanto a DC nasce como mito, a Marvel nasce nas ruas, cheia de imperfeições, imprensa sensacionalista, preconceito e humanidade crua.", "Leia sem pressa, admirando as páginas duplas como se estivesse em uma galeria de arte. Marvels transforma momentos clássicos dos anos 40 aos anos 70 em uma experiência emocional inesquecível — e prepara o terreno para praticamente toda a sua jornada na Casa das Ideias."], "watchFor": "Observe como o olhar das pessoas comuns muda ao longo das décadas: do fascínio inicial com os 'Maravilhas' até o medo, a desconfiança e o choque de uma tragédia marcante na última edição."}, {"order": 3, "id": "DC-02", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Batman", "titlePt": "Batman: Ano Um", "titleEn": "Batman: Year One", "year": "1987", "issues": "Batman #404–#407", "creators": "Frank Miller & David Mazzucchelli", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Senhoras e senhores. Vocês comeram bem. E agora, o banquete acabou.”", "preface": ["Antes de 1987, o Batman ainda carregava ecos mais leves de décadas anteriores. Então Frank Miller e David Mazzucchelli entraram em cena com apenas quatro edições — e reescreveram o DNA do Cavaleiro das Trevas para sempre. Quase tudo o que você ama nos filmes de Christopher Nolan ou Matt Reeves nasceu direto destas páginas sujas de chuva, corrupção policial e determinação obsessiva.", "A genialidade de Ano Um é ser uma história dupla: acompanhamos tanto o jovem bilionário Bruce Wayne voltando a Gotham sem saber ainda como transformar sua dor em símbolo quanto o tenente James Gordon, um policial honesto transferido para uma cidade podre até a medula. Bruce erra, sangra, se assusta e quase morre — e é justamente essa vulnerabilidade que torna o nascimento do morcego eletrizante.", "A arte minimalista de Mazzucchelli e as cores atmosféricas de Richmond Lewis fazem você quase sentir o cheiro de asfalto molhado. São apenas quatro capítulos, mas cada página é uma aula de cinema em quadrinhos. Bem-vindo a Gotham City."], "watchFor": "Note o contraste tipográfico dos diários narrados: as caixas de texto elegantes e cursivas de Bruce contra as anotações retas e secas de Gordon — duas vozes solitárias convergindo na mesma noite."}, {"order": 4, "id": "MV-05", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Demolidor", "titlePt": "Demolidor: O Homem Sem Medo", "titleEn": "Daredevil: The Man Without Fear", "year": "1993–1994", "issues": "Daredevil: The Man Without Fear #1–#5", "creators": "Frank Miller & John Romita Jr.", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Um garoto cego que ouve o batimento cardíaco de uma cidade inteira — e recusa se ajoelhar.”", "preface": ["Logo depois de conhecer a Gotham de Frank Miller, nada mais natural do que atravessar a ponte para a Cozinha do Inferno — pelas mãos do mesmíssimo Frank Miller! Em O Homem Sem Medo, o roteirista se une a um John Romita Jr. no auge absoluto de sua força visual para entregar a origem definitiva, brutal e cinematográfica de Matt Murdock.", "Esqueça qualquer caricatura: aqui você conhece o menino que perdeu a visão salvando um desconhecido, o filho orgulhoso de um boxeador que se recusou a entregar uma luta, o aprendiz endurecido pelo misterioso mestre Stick, o jovem universitário apaixonado pela perigosa Elektra e o vigilante de roupas pretas improvisadas descendo os becos de Nova York antes mesmo de vestir o uniforme vermelho.", "Se você gostou da série do Demolidor, vai sorrir ao reconhecer cada cena que nasceu aqui. E se nunca viu nada do personagem, prepare-se: o Demolidor costuma ser a maior surpresa positiva de quem começa a ler quadrinhos — e esta minissérie explica por quê logo na primeira página."], "watchFor": "Preste atenção na chuva, nas sombras pesadas e no uniforme preto improvisado — a obra constrói o Demolidor não como um super-herói glamouroso, mas como um lutador de rua movido a fé e culpa."}, {"order": 5, "id": "DC-03", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Superman", "titlePt": "Superman: As Quatro Estações", "titleEn": "Superman for All Seasons", "year": "1998", "issues": "Superman for All Seasons #1–#4", "creators": "Jeph Loeb & Tim Sale", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Ele pode mover montanhas, mas o que o torna o Superman é ter sido criado em Smallville.”", "preface": ["Muita gente começa nos quadrinhos achando que o Superman é “poderoso demais para ser interessante”. Superman: As Quatro Estações existe para destruir esse preconceito com uma delicadeza desarmante. Jeph Loeb e o saudoso Tim Sale estruturam a origem de Clark Kent como um poema visual em quatro atos — Primavera, Verão, Outono e Inverno —, cada um narrado por alguém que o conhece profundamente.", "Em vez de focar em batalhas cósmicas, o livro pergunta: como um garoto do interior do Kansas lida com a responsabilidade de ouvir cada pedido de socorro da Terra? Como ele encara a arrogância fria de Lex Luthor em Metrópolis e descobre que, mesmo com todos os poderes do sol amarelo, ainda não pode salvar todo mundo?", "As aquarelas de Bjarne Hansen sobre os desenhos expressivos de Tim Sale evocam quadros de Norman Rockwell. Leia esta obra com calma, como um respiro luminoso depois da sujeira de Gotham e da Cozinha do Inferno. É impossível chegar ao fim do Inverno sem se apaixonar pelo Homem de Aço."], "watchFor": "Note como Tim Sale desenha o jovem Clark propositalmente grande, desengonçado e gentil — quase um gigante tímido — contrastando com a frieza geométrica da grande cidade."}, {"order": 6, "id": "MV-02", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Homem-Aranha", "titlePt": "Homem-Aranha: Azul", "titleEn": "Spider-Man: Blue", "year": "2002–2003", "issues": "Spider-Man: Blue #1–#6", "creators": "Jeph Loeb & Tim Sale", "priority": "obrigatorio", "prereqs": [], "epigraph": "“É Dia dos Namorados de novo, Gwen. E hoje eu só queria lembrar de como você se apaixonou por mim.”", "preface": ["Da mesma dupla mágica de Superman: As Quatro Estações, chega uma das declarações de amor mais emocionantes já dedicadas ao maior ícone da Marvel. Em Homem-Aranha: Azul, Peter Parker liga um velho gravador de fita no Dia dos Namorados para conversar com a memória de Gwen Stacy — relembrando os anos universitários dourados em que sua vida parecia equilibrar o caos de ser o Homem-Aranha com o calor do primeiro grande amor.", "O truque brilhante de Jeph Loeb aqui é que, disfarçada de carta nostálgica, esta minissérie apresenta toda a essência clássica do Aranha com ritmo moderno: o humor ácido contra vilões como Duende Verde, Kraven, Abutre e Rino; o aperto financeiro de tirar fotos para o irascível J. Jonah Jameson; a amizade com Harry Osborn; e a entrada arrebatadora de Mary Jane Watson.", "É uma HQ agridoce, cheia de energia juvenil e melancolia sincera. Se você quer entender por que Peter Parker é o super-herói mais amado do planeta — porque ele cai, se machuca, sofre perdas irreparáveis e ainda assim coloca a máscara e faz uma piada —, comece por aqui."], "watchFor": "A obra parte da premissa de que Gwen Stacy já faleceu (um evento histórico que você lerá na íntegra em breve, no #14). Preste atenção em como o azul da melancolia contrasta com as cores vibrantes das memórias."}, {"order": 7, "id": "DC-04", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Mulher-Maravilha", "titlePt": "Mulher-Maravilha: Ano Um", "titleEn": "Wonder Woman: Year One", "year": "2016–2017", "issues": "Wonder Woman (Vol. 5) #2, #4, #6, #8, #10, #12, #14", "creators": "Greg Rucka & Nicola Scott", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Ela não veio ao mundo dos homens para conquistar — veio porque precisávamos de verdade.”", "preface": ["A Mulher-Maravilha é parte da Trindade da DC desde 1941, mas poucos roteiristas capturam sua alma tão bem quanto Greg Rucka. Em Mulher-Maravilha: Ano Um, ele se junta à ilustradora Nicola Scott para construir a origem definitiva e contemporânea de Diana — uma princesa que abandona o paraíso de Themyscira sabendo que jamais poderá voltar, movida apenas por compaixão e coragem.", "O grande charme desta história está nos detalhes humanos: a barreira da língua quando Diana chega ao nosso mundo, a parceria respeitosa com Steve Trevor e, sobretudo, a amizade genuína e trágica com a arqueóloga Barbara Ann Minerva — a mulher destinada a se tornar sua arqui-inimiga, a Mulher-Leopardo. Tudo aqui respira grandeza sem perder a ternura.", "Um detalhe prático importante para a sua leitura: na publicação original de 2016, a revista alternava duas histórias (edições ímpares no presente e edições pares no passado). Aqui você lê as edições pares em sequência direta — uma narrativa cristalina, fluida e apaixonante."], "watchFor": "Admire a expressividade facial desenhada por Nicola Scott: Diana transmite ao mesmo tempo a inocência de quem descobre o mundo moderno e a autoridade serena de uma guerreira treinada por séculos."}, {"order": 8, "id": "MV-04", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "X-Men", "titlePt": "X-Men: Deus Ama, o Homem Mata", "titleEn": "X-Men: God Loves, Man Kills", "year": "1982", "issues": "Marvel Graphic Novel #5", "creators": "Chris Claremont & Brent Anderson", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Eles odeiam e temem os mutantes — e ainda assim os X-Men juraram proteger este mundo.”", "preface": ["Em apenas 64 páginas, em 1982, Chris Claremont — o arquiteto que transformou os X-Men no maior fenômeno da Marvel — destilou tudo o que os mutantes significam. Deus Ama, o Homem Mata não é sobre um robô gigante ou um vilão querendo dominar o planeta: é sobre o fanatismo, o ódio organizado e o custo de manter a empatia quando o mundo te chama de monstro.", "O antagonista aqui é o reverendo William Stryker, um televangelista carismático e aterrorizante que transforma o preconceito antimutante em cruzada moral. Para detê-lo, os X-Men (Wolverine, Tempestade, Ciclope, Noturno, Colossus e Kitty Pryde) precisam enfrentar um dilema perturbador: e se o seu maior inimigo, Magneto, estiver certo sobre a humanidade?", "Esta graphic novel inspirou diretamente o filme X-Men 2, mas no papel ela é ainda mais corajosa, afiada e urgente. Mesmo escrita há mais de quatro décadas, suas páginas poderiam ter sido publicadas ontem. É a melhor porta de entrada possível para o universo mutante."], "watchFor": "Repare na abertura chocante e na dinâmica da equipe clássica: cada membro tem personalidade própria e conflito interno, com destaque absoluto para a fé de Noturno e a liderança de Tempestade."}, {"order": 9, "id": "DC-05", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Lanterna Verde", "titlePt": "Lanterna Verde: Origem Secreta", "titleEn": "Green Lantern: Secret Origin", "year": "2008", "issues": "Green Lantern (Vol. 4) #29–#35", "creators": "Geoff Johns & Ivan Reis", "priority": "obrigatorio", "prereqs": [], "epigraph": "“No dia mais claro, na noite mais densa, o mal sucumbirá ante a minha presença.”", "preface": ["Esqueça qualquer má impressão que o cinema possa ter deixado sobre o Lanterna Verde: nos quadrinhos, ele protagoniza uma das melhores sagas de ficção científica de todos os tempos. E o melhor ponto de partida é Origem Secreta, escrito por Geoff Johns e ilustrado pelo brasileiro Ivan Reis em estado de graça.", "Em sete edições vibrantes, você acompanha o piloto destemido Hal Jordan herdando o anel energético do alienígena moribundo Abin Sur, conhecendo o planeta Oa, sendo treinado pelo rígido e brilhante Sinestro e descobrindo que o universo é muito maior — e muito mais perigoso — do que a Terra imagina.", "Mais do que uma excelente origem fechada, Origem Secreta funciona como um prólogo secreto: quase cada profecia sussurrada e cada personagem apresentado aqui voltará lá na frente, quando você mergulhar na fase épica da Tropa dos Lanternas Verdes e em A Noite Mais Densa."], "watchFor": "Observe a química complexa entre Hal Jordan e Sinestro — antes de serem inimigos mortais, eles são mestre e aprendiz com visões opostas sobre ordem e liberdade."}, {"order": 10, "id": "MV-06", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Capitão América", "titlePt": "Capitão América: O Homem Fora do Tempo", "titleEn": "Captain America: Man Out of Time", "year": "2010–2011", "issues": "Captain America: Man Out of Time #1–#5", "creators": "Mark Waid & Jorge Molina", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Todo mundo que eu amei envelheceu e se foi. Só a guerra parece nunca ter acabado.”", "preface": ["Assim como o Superman na DC, o Capitão América às vezes sofre do estigma de parecer “certinho demais”. Mark Waid — um dos maiores conhecedores de história dos quadrinhos vivos — desmonta essa ideia em cinco edições que vão direto ao coração do personagem: a solidão abismal de acordar décadas depois do seu tempo.", "Resgatado do gelo pelos Vingadores, Steve Rogers encontra um século XXI barulhento, cínico e acelerado, onde seus amigos da Segunda Guerra se foram e até os heróis ao seu redor (Homem de Ferro, Thor, Vespa, Gigante) parecem falar outra língua. A história reconta os primeiros dias dele nos Vingadores com uma sensibilidade que transforma um clássico dos anos 60 em drama humano de primeira.", "É uma leitura curta, limpa e inspiradora que vai te fazer respeitar Steve Rogers profundamente — e vai tornar muito mais impactante o que você verá quando ele enfrentar o Soldado Invernal e liderar seu lado na Guerra Civil."], "watchFor": "Repare em como Steve não se define pela bandeira, mas pela empatia com pessoas comuns e pela recusa teimosa em abrir mão de seus princípios mesmo em um mundo que mudou as regras."}, {"order": 11, "id": "DC-06", "publisher": "DC", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Flash", "titlePt": "Flash: Nascido para Correr", "titleEn": "The Flash: Born to Run", "year": "1992", "issues": "The Flash (Vol. 2) #62–#65", "creators": "Mark Waid & Greg LaRocque", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Meu nome é Wally West. Eu sou o homem mais rápido vivo — mas antes, eu só queria ser como meu tio.”", "preface": ["Se existe um segredo que separa os leitores veteranos da DC dos iniciantes, é este: durante mais de vinte anos, o Flash principal das HQs não foi Barry Allen, mas sim seu sobrinho e ex-parceiro mirim, Wally West — e a jornada dele para honrar o manto do mentor falecido é uma das coisas mais bonitas dos quadrinhos americanos.", "Em Nascido para Correr, Mark Waid abre sua lendária fase recontando a infância de Wally: um garoto solitário no interior que encontra no tio Barry (e na tia Iris) o primeiro lugar onde se sente verdadeiramente visto, até o acidente milagroso que lhe dá a supervelocidade.", "Em apenas quatro edições ágeis e cheias de calor humano, você vai entender por que o Flash é a alma otimista da DC — e vai ficar preparado para a continuação arrasadora que vem no Ato 2 (*O Retorno de Barry Allen*)."], "watchFor": "Perceba como Waid usa o passado de Wally para explicar sua insegurança no presente: correr mais rápido que o som é fácil; difícil mesmo é correr à altura da memória de um herói perfeito."}, {"order": 12, "id": "MV-03", "publisher": "Marvel", "act": 1, "actTitle": "Ato 1 — O Despertar dos Universos", "nucleus": "Homem-Aranha", "titlePt": "Homem-Aranha Ultimate: Poder e Responsabilidade", "titleEn": "Ultimate Spider-Man: Power and Responsibility", "year": "2000–2001", "issues": "Ultimate Spider-Man #1–#13", "creators": "Brian Michael Bendis & Mark Bagley", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Com grandes poderes… bem, você já sabe o resto. Mas nunca viu doer tanto quanto aqui.”", "preface": ["Na virada do milênio, a Marvel estava à beira da falência e decidiu arriscar tudo em uma linha paralela moderna: o Universo Ultimate. A joia da coroa foi Ultimate Spider-Man, onde Brian Michael Bendis e Mark Bagley reimaginaram Peter Parker adolescente do zero — e acertaram tão em cheio que criaram um dos maiores sucessos modernos dos quadrinhos.", "Nestas primeiras treze edições (que cobrem a origem estendida, o Duende Verde e o Rei do Crime), o ritmo é de série viciante: diálogos naturais de adolescentes de verdade, uma Tia May cheia de personalidade, uma Mary Jane brilhante e um Peter que passa sete edições inteiras apenas aprendendo o peso da picada da aranha antes mesmo de costurar o uniforme completo.", "Aviso justo: este é o fechamento perfeito do Ato 1, mas muita gente lê até a edição #13 e não consegue mais parar (a fase inteira vai até a #133 e culmina no nascimento de Miles Morales). Leia este bloco inicial e, se fisgar, saiba que você tem uma série inteira maravilhosa esperando como leitura paralela!"], "watchFor": "Compare o ritmo descompactado de Bendis com os quadrinhos mais antigos: conversas longas, humor adolescente afiado e páginas inteiras dedicadas a reações faciais — o estilo que definiu a Marvel dos anos 2000."}, {"order": 13, "id": "DC-07", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Batman", "titlePt": "Batman: O Longo Dia das Bruxas", "titleEn": "Batman: The Long Halloween", "year": "1996–1997", "issues": "Batman: The Long Halloween #1–#13", "creators": "Jeph Loeb & Tim Sale", "priority": "obrigatorio", "prereqs": ["DC-02"], "epigraph": "“Eu acredito em Harvey Dent.”", "preface": ["Bem-vindo ao Ato 2 — e não há forma mais eletrizante de abri-lo do que voltar à Gotham City de Batman: Ano Um. Em O Longo Dia das Bruxas, Jeph Loeb e Tim Sale misturam O Poderoso Chefão com romance policial noir em um mistério de treze meses: a cada feriado do calendário, um assassino desconhecido chamado Feriado executa um membro do império criminoso da família Falcone.", "Enquanto Batman, o capitão Gordon e o promotor idealista Harvey Dent fazem um pacto no telhado do DPGC para derrubar a máfia sem quebrar a lei, Gotham se transforma diante dos seus olhos: os mafiosos de terno vão cedendo espaço aos lunáticos fantasiados — Coringa, Charada, Espantalho, Mulher-Gato, Hera Venenosa — em um efeito dominó trágico.", "Esta obra é a inspiração confessa de Batman: O Cavaleiro das Trevas (o filme de 2008) e de The Batman (2022). Tente descobrir quem é o assassino antes do último capítulo — e prepare-se para uma das artes mais estilosas e sombrias já desenhadas no universo do Morcego."], "watchFor": "Preste atenção nos detalhes visuais de Tim Sale (as silhuetas exageradas, a capa interminável do Batman e os quadros mudos) e na amizade genuína entre Bruce, Gordon e Harvey antes da tragédia."}, {"order": 14, "id": "MV-07", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Homem-Aranha", "titlePt": "A Noite em que Gwen Stacy Morreu (+ Se Este For Meu Destino)", "titleEn": "The Night Gwen Stacy Died (+ If This Be My Destiny)", "year": "1973 / 1965", "issues": "Amazing Spider-Man #121–#122 (bônus: #31–#33)", "creators": "Gerry Conway & Gil Kane (bônus: Stan Lee & Steve Ditko)", "priority": "obrigatorio", "prereqs": ["MV-01", "MV-02"], "epigraph": "“O som seco de uma linha de teia parando uma queda — o momento em que a inocência dos quadrinhos acabou.”", "preface": ["Todo grande leitor de quadrinhos precisa conhecer, direto da fonte original, o dia em que os super-heróis perderam a inocência. Em 1973, aos 20 anos de idade, o roteirista Gerry Conway e o desenhista Gil Kane ousaram fazer o impensável na revista mais popular da Marvel: provar que nem sempre o herói consegue salvar quem ama na última página.", "São apenas duas edições rápidas — mas carregam o peso sísmico de um terremoto cultural. Até ali, namoradas de heróis eram resgatadas no último segundo e vilões iam presos prometendo vingança. Na ponte George Washington, sob o olhar demente do Duende Verde, essa regra foi quebrada para sempre, encerrando a Era de Prata dos quadrinhos.", "Se puder, comece pelas três edições bônus (#31–#33, de Stan Lee e Steve Ditko): ali você presenciará a cena lendária do Homem-Aranha soterrado por toneladas de metal, erguendo-se pela pura força de vontade para salvar Tia May. Juntas, essas cinco edições formam a espinha dorsal clássica do personagem."], "watchFor": "Leia lembrando da época (1973): o texto é mais expositivo que o moderno, mas o impacto dramático da sequência da ponte e a fúria crua de Peter na edição #122 continuam arrepiantes."}, {"order": 15, "id": "DC-08", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Batman", "titlePt": "Batman: Vitória Sombria", "titleEn": "Batman: Dark Victory", "year": "1999–2000", "issues": "Batman: Dark Victory #0–#13", "creators": "Jeph Loeb & Tim Sale", "priority": "recomendado", "prereqs": ["DC-07"], "epigraph": "“Ele jurou lutar sozinho na escuridão — até olhar nos olhos de um garoto que caiu do trapézio.”", "preface": ["Se O Longo Dia das Bruxas te deixou com aquela sensação de vazio de quem terminou uma grande série de TV, Vitória Sombria é o presente perfeito: a continuação direta feita pela mesma equipe criativa, mergulhando ainda mais fundo nas cicatrizes deixadas pela queda de Harvey Dent.", "Um novo serial killer — o Enforcador — começa a assassinar policiais ligados ao antigo caso, empurrando um Batman cada vez mais isolado e paranoico para o abismo. E é justamente no ponto mais frio da solidão de Bruce Wayne que entra o jovem acrobata Dick Grayson, recém-órfão, trazendo a primeira faísca de luz para a Batcaverna.", "Muita gente torce o nariz para o conceito de Robin antes de ler boas HQs. Vitória Sombria é a resposta definitiva: mostra que Bruce não adota um parceiro por imprudência, mas para salvar um menino de se tornar tão quebrado quanto ele próprio."], "watchFor": "Observe o paralelo trágico: enquanto o Batman perde um irmão em Harvey Dent no livro anterior, aqui ele ganha um filho em Dick Grayson — completando a trilogia de formação de Gotham (Ano Um → Longo Dia das Bruxas → Vitória Sombria)."}, {"order": 16, "id": "MV-08", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Homem-Aranha", "titlePt": "A Última Caçada de Kraven", "titleEn": "Kraven's Last Hunt", "year": "1987", "issues": "Web of Spider-Man #31–#32, ASM #293–#294, Spectacular Spider-Man #131–#132", "creators": "J.M. DeMatteis & Mike Zeck", "priority": "obrigatorio", "prereqs": ["MV-02", "MV-07"], "epigraph": "“Tigre, tigre, brilho ardente nas florestas da noite…”", "preface": ["Prepare-se para uma das maiores obras-primas sombrias que a Marvel já publicou. Em 1987, J.M. DeMatteis pegou um vilão que por anos fora tratado quase como piada — Kraven, o Caçador — e o transformou em uma figura trágica, filosófica e genuinamente aterrorizante, digna de um romance de Dostoiévski.", "Envelhecido e obcecado pela honra perdida, Kraven decide provar de uma vez por todas que é superior à Aranha: ele derrota Peter Parker, enterra-o vivo em uma cova sob a chuva torrencial e veste o uniforme negro do Homem-Aranha para patrulhar Nova York à sua própria maneira brutal.", "A arte sombria de Mike Zeck — incluindo uma das imagens mais famosas da história dos quadrinhos, com a mão enluvada rompendo a terra do cemitério — eleva esta história de seis partes ao panteão imortal da nona arte. Poucas vezes você sentirá tanta claustrofobia e tanta catarse em uma HQ de super-herói."], "watchFor": "Preste atenção no poema 'The Tyger' de William Blake usado como refrão e no contraste entre o amor de Peter por Mary Jane (sua âncora para a vida) e o vazio existencial de Kraven."}, {"order": 17, "id": "DC-09", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Batman", "titlePt": "Batman: A Piada Mortal", "titleEn": "Batman: The Killing Joke", "year": "1988", "issues": "Batman: The Killing Joke #1 (One-shot)", "creators": "Alan Moore & Brian Bolland", "priority": "obrigatorio", "prereqs": ["DC-02"], "epigraph": "“Basta um dia ruim para reduzir o homem mais são do mundo à loucura.”", "preface": ["Menos de cinquenta páginas. Isso foi tudo o que Alan Moore e Brian Bolland precisaram, em 1988, para criar a história definitiva sobre a relação entre Batman e Coringa — um espelho distorcido entre dois homens igualmente marcados por um único dia ruim que os levou para lados opostos da sanidade.", "Em uma narrativa de precisão relojoeira, acompanhamos tanto o plano cruel do Coringa para provar sua tese usando o Comissário Gordon quanto flashbacks melancólicos de uma possível origem do palhaço (“se é para eu ter um passado, prefiro que seja de múltipla escolha”). A arte hipnótica e hiperdetalhada de Brian Bolland é uma das mais impressionantes já impressas em papel.", "É uma leitura curta, intensa, perturbadora e inesquecível. Preste atenção especial à última página e à piada final contada sob a chuva — há quase quarenta anos, leitores do mundo inteiro ainda debatem o que exatamente acontece no último quadro."], "watchFor": "Se puder escolher a edição, a colorização recolorida pelo próprio Brian Bolland (usada na Edição Absoluta/Deluxe moderna) usa preto, branco e tons pontuais nos flashbacks que ampliam muito o clima cinematográfico."}, {"order": 18, "id": "MV-10", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Demolidor", "titlePt": "Demolidor: A Queda de Murdock", "titleEn": "Daredevil: Born Again", "year": "1986", "issues": "Daredevil #227–#233", "creators": "Frank Miller & David Mazzucchelli", "priority": "obrigatorio", "prereqs": ["MV-05"], "epigraph": "“E eu lhe mostrei que um homem sem esperança… é um homem sem medo.”", "preface": ["Um ano antes de criarem Batman: Ano Um, Frank Miller e David Mazzucchelli já haviam atingido a perfeição absoluta na Marvel com A Queda de Murdock. Muitos críticos e leitores consideram este arco de sete edições simplesmente a maior história de superação já escrita nos quadrinhos de super-heróis.", "A premissa é devastadora: por causa de uma traição movida pelo vício, o Rei do Crime descobre que Matt Murdock é o Demolidor. Em vez de mandar um assassino matá-lo, Wilson Fisk usa seu poder financeiro e jurídico para destruir sistematicamente a vida inteira de Matt — congelando suas contas, cassando sua licença de advogado, explodindo seu apartamento e empurrando-o para a sarjeta e a paranoia.", "Mas o título original não é Born Again ('Nascido de Novo') por acaso. O que começa como uma descida brutal ao inferno vira uma ressurreição espiritual épica, com direito a uma aparição lendária dos Vingadores e um confronto final de arrepiar. Leia de uma sentada só — você não vai conseguir largar o tablet."], "watchFor": "Observe as composições de página quase religiosas de David Mazzucchelli e a presença imensa do Rei do Crime — um vilão que nunca precisa levantar a voz para gelar o sangue do leitor."}, {"order": 19, "id": "DC-12", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Superman", "titlePt": "Grandes Astros: Superman", "titleEn": "All-Star Superman", "year": "2005–2008", "issues": "All-Star Superman #1–#12", "creators": "Grant Morrison & Frank Quitely", "priority": "obrigatorio", "prereqs": ["DC-03"], "epigraph": "“Você é muito mais forte do que pensa. Confie em mim.”", "preface": ["Depois da tensão sufocante de Kraven, A Piada Mortal e A Queda de Murdock, abra as janelas e deixe o sol entrar: chegou a hora de Grandes Astros: Superman, a obra que o mundo dos quadrinhos costuma colocar no topo absoluto da história do Homem de Aço.", "Em uma história fechada fora da continuidade rígida, Lex Luthor finalmente consegue o impossível: envenena o Superman com radiação solar excessiva, deixando-o com apenas um ano de vida. Em vez de buscar vingança, Clark decide usar seus últimos meses para realizar seus “Doze Trabalhos” modernos — presentear Lois Lane com seus poderes por um dia, visitar o passado, resolver enigmas cósmicos e provar que a bondade é a verdadeira superpotência.", "Grant Morrison celebra toda a imaginação maluca dos anos 50 e 60 sem ironia nenhuma, enquanto Frank Quitely desenha o melhor Clark Kent da história (repare na postura dele comparado ao Superman!). Há uma única página na edição #10 que resume, melhor do que qualquer livro, por que super-heróis existem."], "watchFor": "Preste atenção na linguagem corporal de Frank Quitely: Clark se curva, tropeça e ocupa o espaço de um jeito completamente diferente do Superman — pela primeira vez, você realmente acredita que os óculos enganam as pessoas!"}, {"order": 20, "id": "MV-12", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "X-Men", "titlePt": "A Saga da Fênix Negra", "titleEn": "The Dark Phoenix Saga", "year": "1980", "issues": "Uncanny X-Men #129–#138", "creators": "Chris Claremont & John Byrne", "priority": "obrigatorio", "prereqs": ["MV-04"], "epigraph": "“Fogo e vida encarnados! Agora e para sempre — eu sou a Fênix!”", "preface": ["Se você só conhece a Fênix Negra pelos filmes, apague tudo da memória: o que Chris Claremont e John Byrne criaram em 1980 é uma ópera espacial trágica, grandiosa e inesquecível que consolidou os X-Men como a maior revista dos Estados Unidos por duas décadas inteiras.", "Aqui você conhece a jovem Kitty Pryde no seu primeiro dia na equipe, infiltra-se nos salões aristocráticos do Clube do Inferno, vê Wolverine em uma das sequências mais icônicas de toda a sua carreira (“Agora é a minha vez!”) e testemunha a ascensão aterradora de Jean Grey quando o poder absoluto corrompe a mulher que Ciclope e os X-Men mais amam.", "O ritmo mistura novela emocionante com aventura cósmica na Lua contra a Guarda Imperial Shi'ar. Quando chegar à edição #137, vai entender por que essa história mudou o patamar dramático de todas as equipes de super-heróis que vieram depois."], "watchFor": "É um clássico de 1980 — o texto tem mais balões de pensamento que hoje em dia, mas a escalada de tensão do Clube do Inferno até o julgamento na Lua é pura adrenalina clássica."}, {"order": 21, "id": "DC-15", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Mulher-Maravilha", "titlePt": "Mulher-Maravilha: Deuses e Mortais", "titleEn": "Wonder Woman: Gods and Mortals", "year": "1987", "issues": "Wonder Woman (Vol. 2) #1–#7", "creators": "George Pérez", "priority": "recomendado", "prereqs": ["DC-04"], "epigraph": "“Do barro moldado por uma mãe e abençoado pelo Olimpo, ergue-se a embaixadora da paz.”", "preface": ["Em 1987, no mesmo ano em que Batman: Ano Um reinventava Gotham, o lendário George Pérez assumiu a missão de reerguer a Mulher-Maravilha — e mergulhou a personagem de cabeça na grandeza épica da mitologia grega. O resultado, Deuses e Mortais, é o alicerce clássico de quase tudo o que a heroína representa nas décadas seguintes.", "Pérez constrói Themyscira com um nível de detalhe arquitetônico absurdo, dá personalidade real às deusas do Olimpo e transforma Ares, o Deus da Guerra, em uma ameaça global assustadora que alimenta a corrida nuclear da Guerra Fria. Ao mesmo tempo, Diana chega ao nosso mundo como uma embaixadora curiosa, generosa e ferozmente leal.", "Você já leu a versão moderna da origem em Mulher-Maravilha: Ano Um; agora vale muito saborear a matriz mitológica original de Pérez — cada página desenhada por ele parece um mural clássico repleto de detalhes."], "watchFor": "Aproveite a arte minuciosa de George Pérez: dê zoom nas páginas de Themyscira e do Olimpo no tablet — há pequenas histórias acontecendo até no fundo dos cenários."}, {"order": 22, "id": "MV-13", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "X-Men", "titlePt": "Dias de um Futuro Esquecido", "titleEn": "Days of Future Past", "year": "1981", "issues": "Uncanny X-Men #141–#142", "creators": "Chris Claremont & John Byrne", "priority": "obrigatorio", "prereqs": ["MV-12"], "epigraph": "“Ano 2013. A América pertence às Sentinelas — e quase todos os heróis estão mortos.”", "preface": ["Apenas duas edições. Nenhuma gordura, nenhuma enrolação — e um impacto tão gigantesco que definiu o imaginário de futuros distópicos e viagens no tempo nos quadrinhos (e até influenciou filmes como O Exterminador do Futuro!). Logo após a Fênix Negra, Chris Claremont e John Byrne entregaram sua segunda obra-prima seguida.", "A capa da edição #141 já é história da arte: Wolverine grisalho protegendo uma Kitty Pryde adulta diante de um cartaz de 'PROCURADO' onde quase todos os rostos dos X-Men estão marcados como 'MORTO' ou 'CAPTURADO'. Para impedir esse apocalipse, a mente de Kitty volta ao passado para impedir o assassinato do senador Robert Kelly pela Irmandade de Mutantes da Mística.", "É o equilíbrio perfeito entre urgência cinematográfica e terror existencial. Você vai ler em meia hora e lembrar dessas imagens para o resto da vida."], "watchFor": "Note como Claremont alterna entre o futuro sombrio e o presente cheio de ação com cortes secos — uma aula de narrativa em apenas 44 páginas."}, {"order": 23, "id": "DC-16", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Mulher-Maravilha", "titlePt": "Mulher-Maravilha: A Hiketeia", "titleEn": "Wonder Woman: The Hiketeia", "year": "2002", "issues": "Wonder Woman: The Hiketeia (Graphic Novel)", "creators": "Greg Rucka & J.G. Jones", "priority": "obrigatorio", "prereqs": ["DC-02", "DC-04"], "epigraph": "“Quando uma suplicante se ajoelha diante de você pelo rito antigo, o juramento é mais forte que a lei dos homens.”", "preface": ["Esta é uma daquelas joias ocultas que fazem qualquer leitor novo virar fã instantâneo da Mulher-Maravilha. Em A Hiketeia, Greg Rucka pega um ritual grego antigo — um pacto sagrado em que um suplicante entrega sua vida em troca de proteção incondicional — e o joga bem no meio do Universo DC moderno.", "Quando uma jovem desesperada bate à porta de Diana pedindo a Hiketeia, a princesa aceita sem saber que a garota é procurada por homicídio… e que quem está no encalço dela, implacável e frio, é ninguém menos que o Batman. O choque inevitável entre o código de honra sagrado de Diana e a justiça obsessiva de Bruce é digno de Sófocles.", "Com a arte pictórica e elegante de J.G. Jones e menos de 100 páginas, A Hiketeia é tensa, comovente e traz uma das cenas mais icônicas de confronto físico e moral entre dois membros da Trindade."], "watchFor": "Observe o papel das Erínias (as Fúrias da mitologia grega) rondando silenciosamente a narrativa como presságio — elas dão à HQ o peso genuíno de uma tragédia clássica."}, {"order": 24, "id": "MV-19", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Quarteto Fantástico", "titlePt": "A Trilogia de Galactus", "titleEn": "The Galactus Trilogy", "year": "1966", "issues": "Fantastic Four #48–#50", "creators": "Stan Lee & Jack Kirby", "priority": "obrigatorio", "prereqs": ["MV-01"], "epigraph": "“Eu não sou um vilão, pequeno mortal. Eu sou uma força da natureza — e a Terra será devorada.”", "preface": ["Chegou o momento de prestar homenagem aos pais fundadores do Universo Marvel moderno: Stan Lee e o incomparável Jack “O Rei” Kirby. Em 1966, no auge criativo absoluto da dupla, eles entregaram em apenas três edições o que muitos chamam de “a Capela Sistina dos quadrinhos americanos”.", "Os céus de Nova York pegam fogo. O Vigia quebra seu juramento milenar de não interferência para avisar o Quarteto Fantástico de que algo impossível está chegando. Primeiro surge um ser prateado e melancólico deslizando em uma prancha cósmica — o Surfista Prateado — e, logo atrás dele, o próprio Galactus, o Devorador de Mundos.", "Sim, o texto tem o melodrama delicioso e grandiloquente dos anos 60 — abrace isso com carinho! Porque embaixo dos balões vibrantes de Stan Lee está a explosão pura de imaginação cósmica de Jack Kirby: conceitos que alimentam a Marvel até hoje, culminando no confronto de Reed Richards com o Nulificador Total."], "watchFor": "Olhe para as colagens espaciais, as máquinas impossíveis ('Kirby Krackle', aquelas bolinhas pretas de energia) e a transformação moral instantânea do Surfista Prateado ao conhecer Alicia Masters."}, {"order": 25, "id": "DC-17", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Liga da Justiça", "titlePt": "Liga da Justiça: Nova Ordem Mundial", "titleEn": "JLA: New World Order", "year": "1997", "issues": "JLA #1–#4", "creators": "Grant Morrison & Howard Porter", "priority": "obrigatorio", "prereqs": ["DC-01"], "epigraph": "“Os sete maiores heróis da Terra estão de volta — e eles precisam provar por que o mundo ainda confia neles.”", "preface": ["Durante boa parte dos anos 80 e 90, a Liga da Justiça funcionou sem seus maiores astros. Até que em 1997 Grant Morrison bateu na mesa e disse: “Vamos reunir os sete grandes — Superman, Batman, Mulher-Maravilha, Flash, Lanterna Verde, Aquaman e Caçador de Marte — e tratá-los como os deuses do Olimpo em filmes de escala gigantesca.”", "Em Nova Ordem Mundial, um novo grupo de super-seres carismáticos chamado Hiperclã chega à Terra resolvendo problemas que a Liga nunca resolveu: fazem o deserto florescer e executam criminosos sem piedade, conquistando a opinião pública… enquanto algo sinistro se esconde por trás do espetáculo.", "São apenas quatro edições de ação widescreen alucinante, que inauguraram o estilo cinematográfico das equipes modernas — e trazem um momento antológico do Batman provando, sem um único superpoder, por que ele é o homem mais perigoso da sala."], "watchFor": "Preste atenção na cena em que os alienígenas descobrem da pior forma possível o erro fatal de subestimar “o único humano sem poderes” da Liga da Justiça."}, {"order": 26, "id": "MV-20", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Quarteto Fantástico / Mística", "titlePt": "Doutor Estranho & Doutor Destino: Triunfo e Tormento", "titleEn": "Doctor Strange & Doctor Doom: Triumph and Torment", "year": "1989", "issues": "Marvel Graphic Novel #49", "creators": "Roger Stern & Mike Mignola", "priority": "recomendado", "prereqs": ["MV-19"], "epigraph": "“Mesmo um tirano de ferro tem uma única dívida que o faz descer ao inferno.”", "preface": ["Você não pode dizer que conhece a Marvel até entender por que Victor Von Doom — o Doutor Destino — é unanimemente considerado o maior supervilão da editora (e a inspiração declarada para Darth Vader). E não existe nenhuma introdução melhor à sua mente brilhante, arrogante e trágica do que Triunfo e Tormento.", "Em uma aliança improvável, o Mago Supremo Doutor Estranho é obrigado por uma regra mística antiga a conceder um único favor a Destino: acompanhá-lo literalmente até o inferno de Mefisto para resgatar a alma da mãe do tirano da Latvéria. Dois gênios com egos colossais, um mago e um cientista-feiticeiro, descendo juntos ao abismo.", "E como se o roteiro afiado de Roger Stern já não bastasse, o desenhista é nada menos que Mike Mignola — o futuro criador de Hellboy — despejando sombras góticas e arquitetura infernal em cada página. Uma obra-prima fechada que vai fazer você respeitar (e temer) Destino pelo resto do guia."], "watchFor": "Repare na dualidade fascinante de Destino: ele é cruel, orgulhoso e incapaz de admitir erro, mas tem uma honra distorcida e um amor feroz pela mãe que o tornam inesquecível."}, {"order": 27, "id": "DC-13", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Superman", "titlePt": "O Que Aconteceu ao Homem de Aço? (+ Para o Homem que Tem Tudo)", "titleEn": "Whatever Happened to the Man of Tomorrow?", "year": "1986 / 1985", "issues": "Superman #423, Action Comics #583 + Superman Annual #11", "creators": "Alan Moore, Curt Swan & Dave Gibbons", "priority": "recomendado", "prereqs": ["DC-03", "DC-12"], "epigraph": "“Esta é uma história imaginária… mas não são todas?”", "preface": ["Em 1986, a DC estava prestes a reiniciar a cronologia do Superman e precisava de uma “última história” para se despedir da versão clássica do herói que encantou leitores por quase cinquenta anos. Alan Moore pediu para escrevê-la — e criou uma elegia tão comovente, criativa e assustadora que virou lenda imediata.", "Ambientada dez anos após o misterioso desaparecimento do Superman, a história começa com um repórter entrevistando Lois Lane para descobrir o que realmente aconteceu naqueles dias finais em que antigos vilões bobos subitamente se tornaram cruéis e mortais. Desenhada por Curt Swan (o artista clássico definitivo do herói), é a despedida perfeita de uma era inteira.", "O encadernado tradicional traz junto o bônus obrigatório Para o Homem que Tem Tudo (por Alan Moore e Dave Gibbons — a dupla de Watchmen!), onde Batman, Mulher-Maravilha e Robin vão dar os parabéns de aniversário ao Superman na Fortaleza da Solidão e o encontram preso em um sonho perfeito. Só essa história curta já vale o livro inteiro."], "watchFor": "Em 'Para o Homem que Tem Tudo', observe como o maior desejo secreto de Kal-El não é poder ou glória — e quão devastadora é a dor de precisar acordar desse sonho."}, {"order": 28, "id": "MV-14", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Homem de Ferro / Vingadores", "titlePt": "Homem de Ferro: O Demônio na Garrafa", "titleEn": "Iron Man: Demon in a Bottle", "year": "1979", "issues": "Iron Man #120–#128", "creators": "David Michelinie, Bob Layton & John Romita Jr.", "priority": "recomendado", "prereqs": ["MV-01"], "epigraph": "“Uma armadura de ferro protege contra mísseis — mas não protege um homem de si mesmo.”", "preface": ["Antes de 1979, Tony Stark era principalmente um bilionário playboy lutando contra espiões da Guerra Fria. Então David Michelinie, Bob Layton e um jovem John Romita Jr. fizeram algo corajoso demais para os quadrinhos da época: deram ao Homem de Ferro um inimigo que nenhum raio repulsor poderia derrotar — o próprio alcoolismo.", "Ao longo de nove edições tensas (que culminam na histórica edição #128, uma das capas mais famosas da Marvel), a pressão de manter a empresa, a sabotagem de Justin Hammer e um erro trágico com a armadura empurram Tony para o fundo do poço, longe do glamour e perto da autodestruição.", "Esta história é o coração humano que Robert Downey Jr. levaria décadas depois para o cinema. Mesmo com o sabor clássico do fim dos anos 70, o retrato honesto de queda e recuperação continua surpreendentemente atual."], "watchFor": "Observe o papel fundamental de Bethany Cabe e Jarvis — em vez de resolver tudo sozinho como um gênio invencível, Tony só começa a se erguer quando aceita pedir ajuda."}, {"order": 29, "id": "DC-19", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Flash", "titlePt": "Flash: O Retorno de Barry Allen", "titleEn": "The Flash: The Return of Barry Allen", "year": "1993", "issues": "The Flash (Vol. 2) #73–#79", "creators": "Mark Waid & Greg LaRocque", "priority": "obrigatorio", "prereqs": ["DC-06"], "epigraph": "“Eu nunca fui rápido o bastante para alcançar o fantasma dele — até precisar ultrapassá-lo.”", "preface": ["Lembra do jovem Wally West de Nascido para Correr, tentando honrar o tio falecido? Agora chegou a hora de ler o arco que transformou Wally de “substituto simpático” em um dos personagens mais amados da história da DC — e que rendeu a Mark Waid status de lenda absoluta.", "Em uma noite de Natal nevada, alguém bate à porta de Wally West. É Barry Allen — o Flash original, morto há anos salvando o universo — vivo, sorridente e aparentemente de volta para reassumir seu lugar. Wally fica radiante… até perceber que há algo terrivelmente errado com o seu herói ressuscitado.", "Misturando mistério, reviravolta genial e uma carga emocional avassaladora (com participações da Família Flash inteira, incluindo Jay Garrick, o Flash original dos anos 40), O Retorno de Barry Allen é uma aula sobre crescer, perdoar a si mesmo e assumir o próprio destino."], "watchFor": "Preste atenção na barreira psicológica que impedia Wally de atingir sua velocidade máxima — a resolução desse conflito no clímax é puro arrepio."}, {"order": 30, "id": "MV-15", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Homem de Ferro / Vingadores", "titlePt": "Homem de Ferro: Extremis", "titleEn": "Iron Man: Extremis", "year": "2005–2006", "issues": "Iron Man (Vol. 4) #1–#6", "creators": "Warren Ellis & Adi Granov", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Eu sou um futurista. O futuro chegou — e está pronto para me matar.”", "preface": ["Se O Demônio na Garrafa deu alma clássica a Tony Stark, Extremis foi o choque elétrico que reinventou o Homem de Ferro para o século XXI. Escrita pelo afiado Warren Ellis e pintada digitalmente por Adi Granov (que depois virou designer conceitual do filme de 2008!), esta minissérie de seis edições é puro cinema de ficção científica.", "Quando um soro nanotecnológico experimental — o Extremis — cai nas mãos de um terrorista doméstico, Tony se vê superado pela primeira vez em anos por uma ameaça que transforma o próprio corpo humano em arma. Para sobreviver, ele precisa atualizar não só sua armadura, mas sua própria definição do que significa ser o Homem de Ferro.", "Rápida, inteligente, visceral e visualmente estonteante, Extremis é a ponte perfeita entre o Tony clássico e o Tony complexo, brilhante e moralmente ambíguo que você verá em breve em Guerra Civil."], "watchFor": "Admire a pintura metálica de Adi Granov — você vai reconhecer imediatamente as proporções, o brilho e a mecânica das armaduras que definiram o MCU nos cinemas."}, {"order": 31, "id": "DC-18", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Liga da Justiça", "titlePt": "Liga da Justiça: Torre de Babel", "titleEn": "JLA: Tower of Babel", "year": "2000", "issues": "JLA #43–#46", "creators": "Mark Waid & Howard Porter", "priority": "obrigatorio", "prereqs": ["DC-17"], "epigraph": "“Eu não os traí. Eu os conheço bem demais para não ter um plano caso um dia sejamos controlados.”", "preface": ["Imagine o maior pesadelo possível para um grupo de deuses que confiam a própria vida uns nos outros: descobrir que um deles mantém em segredo um dossiê detalhado de como neutralizar cada amigo — e que esses planos acabaram de ser roubados por Ra's al Ghul.", "Em apenas quatro edições eletrizantes, Mark Waid constrói o dilema moral mais famoso da Liga da Justiça. Um por um, Superman, Mulher-Maravilha, Flash, Lanterna Verde, Aquaman e Caçador de Marte caem em armadilhas sob medida feitas com base em suas fraquezas psicológicas e físicas mais íntimas.", "Torre de Babel é genial porque não existe um lado 100% certo ou errado: você entende perfeitamente a fúria traída dos colegas e entende igualmente a paranoia pragmática do Batman. E o debate final na Torre de Vigilância ecoará anos depois nos grandes eventos da Fase 4."], "watchFor": "Observe o título bíblico — a Torre de Babel fala sobre a confusão das línguas e a perda da comunicação, tema que espelha perfeitamente tanto o plano de Ra's al Ghul quanto a fratura de confiança dentro da Liga."}, {"order": 32, "id": "MV-18", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Vingadores", "titlePt": "Vingadores: Sob Cerco", "titleEn": "Avengers: Under Siege", "year": "1986–1987", "issues": "Avengers #270–#277", "creators": "Roger Stern & John Buscema", "priority": "recomendado", "prereqs": ["MV-06"], "epigraph": "“Eles destruíram a Mansão, quebraram nossos ossos e humilharam o nosso símbolo. Agora é hora de contra-atacar.”", "preface": ["Antes de os Vingadores virarem o maior fenômeno do cinema moderno, qual era a história clássica que todo fã citava como o ápice absoluto da equipe? A resposta quase unânime é Sob Cerco, escrita por Roger Stern e ilustrada pelo mestre clássico John Buscema.", "Aqui você conhece a formação clássica dos anos 80 (Capitão América, Vespa, Hércules, Cavaleiro Negro, Capitã Marvel/Monica Rambeau e Jarvis) sofrendo o ataque mais brutal de sua história: o Barão Zemo reúne uma versão monstruosa dos Mestres do Terror, invade a própria Mansão dos Vingadores e transforma o lar dos heróis em uma fortaleza inimiga.", "A graça de Sob Cerco é ver os Vingadores realmente acuados, feridos e derrotados no primeiro ato — o que torna a virada estratégica da Vespa e a resistência indomável do Capitão América ainda mais catárticas. Excelente contraste antes da era moderna de Brian Michael Bendis na Fase 4!"], "watchFor": "Preste atenção na liderança brilhante da Vespa (Janet van Dyne) e na coragem comovente do mordomo Jarvis — um humano comum encarando supervilões cara a cara."}, {"order": 33, "id": "DC-10", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Batman", "titlePt": "Batman: Silêncio", "titleEn": "Batman: Hush", "year": "2002–2003", "issues": "Batman #608–#619", "creators": "Jeph Loeb & Jim Lee", "priority": "recomendado", "prereqs": ["DC-07", "DC-09"], "epigraph": "“Silêncio, pequeno morcego… alguém das sombras sabe exatamente quem você é.”", "preface": ["Pense em Batman: Silêncio como o blockbuster de verão definitivo do Cavaleiro das Trevas — uma montanha-russa visual desenhada pelo superastro Jim Lee em doze capítulos recheados de ação, romance, reviravoltas e participações de praticamente todo o elenco clássico de Gotham.", "Enquanto um novo vilão enfaixado chamado Silêncio manipula os maiores inimigos do Batman como peças de xadrez (Crocodilo, Hera Venenosa, Arlequina, Coringa, Charada, Espantalho, Ra's al Ghul e até um Superman sob controle mental!), Bruce Wayne tenta pela primeira vez baixar a guarda e viver um relacionamento sincero com Selina Kyle, a Mulher-Gato.", "É uma leitura deliciosa, cinematográfica e perfeita para consolidar toda a mitologia do Batman e da Bat-Família na sua cabeça antes das fases mais densas e modernas que vêm no Ato 3."], "watchFor": "Curta o espetáculo visual de Jim Lee — páginas duplas icônicas (como o Batman sobre a gárgula ou o embate em Metrópolis) feitas sob medida para brilhar na tela de um tablet."}, {"order": 34, "id": "MV-09", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Homem-Aranha", "titlePt": "Homem-Aranha: De Volta ao Lar", "titleEn": "Amazing Spider-Man: Coming Home", "year": "2001", "issues": "Amazing Spider-Man (Vol. 2) #30–#35", "creators": "J. Michael Straczynski & John Romita Jr.", "priority": "recomendado", "prereqs": ["MV-08"], "epigraph": "“Você realmente acha que aquela aranha radioativa foi apenas um acidente?”", "preface": ["Em 2001, J. Michael Straczynski (criador da série Babylon 5) assumiu a revista principal do Homem-Aranha e trouxe um sopro de maturidade que os fãs imploravam há anos: um Peter Parker adulto, professor de ciências no mesmo colégio onde sofreu bullying, cheio de humor afiado e coração gigante.", "Em De Volta ao Lar, Peter conhece o enigmático Ezekiel — um homem com os mesmos poderes de aranha que o alerta sobre um caçador ancestral implacável chamado Morlun, alguém mais forte e incansável do que qualquer vilão que o Aranha já enfrentou. O resultado é uma das lutas mais desesperadoras e tensas da história do personagem.", "E, se isso já não bastasse, o arco termina com um dos momentos mais humanos e aguardados da relação entre Peter Parker e Tia May. É o melhor ponto de entrada para o Homem-Aranha adulto dos anos 2000."], "watchFor": "Aprecie os diálogos brilhantes de Straczynski — Peter nunca esteve tão engraçado, adulto e profundamente empático com seus alunos quanto aqui."}, {"order": 35, "id": "DC-14", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Superman", "titlePt": "Superman: Brainiac", "titleEn": "Superman: Brainiac", "year": "2008", "issues": "Action Comics #866–#870", "creators": "Geoff Johns & Gary Frank", "priority": "recomendado", "prereqs": ["DC-03"], "epigraph": "“Ele não destrói mundos por raiva. Ele apenas coleta o conhecimento — e engarrafa o que resta.”", "preface": ["Você já conheceu Lex Luthor, o grande rival terrestre do Superman. Agora é hora de conhecer o maior pesadelo alienígena da mitologia kryptoniana: Brainiac, reinventado aqui por Geoff Johns e Gary Frank como um colecionador cósmico frio, aterrorizante e implacável.", "Em cinco edições com ritmo de superprodução, Clark descobre que a nave verdadeira de Brainiac — responsável por encolher e roubar a cidade kryptoniana de Kandor — está finalmente vindo em direção à Terra. Ao lado da prima Supergirl, o Superman encara tanto o passado perdido de Krypton quanto uma tragédia pessoal devastadora em Smallville.", "Gary Frank desenha o rosto de Clark Kent com uma semelhança nostálgica irresistível a Christopher Reeve, trazendo um charme clássico irresistível para uma história moderna e emocionante."], "watchFor": "Observe o contraste entre a frieza metálica e assustadora da nave-crânio de Brainiac e o calor humano da fazenda dos Kent — uma cena específica na última edição vai apertar o seu peito."}, {"order": 36, "id": "MV-16", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Hulk", "titlePt": "Planeta Hulk", "titleEn": "Planet Hulk", "year": "2006–2007", "issues": "Incredible Hulk (Vol. 2) #92–#105", "creators": "Greg Pak & Carlo Pagulayan", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Eles me mandaram para o espaço dizendo que eu era um monstro. Aqui, eu me tornei um rei.”", "preface": ["Pegue Gladiador, misture com Spartacus e uma dose generosa de fantasia espacial brutal, e coloque o Incrível Hulk no centro da arena. Em 2006, Greg Pak pegou o Gigante Esmeralda — que às vezes parecia preso na eterna fuga do exército — e entregou o maior épico heroico da história do personagem.", "Enganado e exilado da Terra pelos Illuminati (Homem de Ferro, Senhor Fantástico, Doutor Estranho e Raio Negro), o Hulk cai no planeta bárbaro Sakaar, enfraquecido pelo portal e escravizado pelo tirano Rei Vermelho. Forçado a lutar na arena, ele forja uma irmandade inseparável com outros gladiadores alienígenas — o Pacto de Guerra — e lidera uma revolução que muda o planeta inteiro.", "Esqueça o Hulk bobão que só grita 'esmaga': aqui ele é guerreiro, líder, amigo leal e até marido. E guarde bem o final de Planeta Hulk no coração — porque ele prepara diretamente a explosão de Hulk Contra o Mundo na Fase 4!"], "watchFor": "O filme Thor: Ragnarok pegou apenas a casca visual de Sakaar; nos quadrinhos, Planeta Hulk é uma saga trágica, grandiosa e infinitamente mais emocional."}, {"order": 37, "id": "DC-20", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Lanterna Verde", "titlePt": "Lanterna Verde: Renascimento", "titleEn": "Green Lantern: Rebirth", "year": "2004–2005", "issues": "Green Lantern: Rebirth #1–#6", "creators": "Geoff Johns & Ethan Van Sciver", "priority": "obrigatorio", "prereqs": ["DC-05"], "epigraph": "“O medo não é apenas uma fraqueza amarela — ele tem um nome.”", "preface": ["Para entender o milagre criativo de Lanterna Verde: Renascimento, vale um segundo de contexto sem spoilers: nos anos 90, Hal Jordan havia enlouquecido de luto pela destruição de sua cidade natal, destruído a Tropa e morrido tentando se redimir, deixando o legado nas mãos do jovem Kyle Rayner. Muitos achavam impossível trazer Hal de volta de forma convincente.", "Geoff Johns e Ethan Van Sciver não apenas conseguiram — eles usaram esse passado conturbado para criar uma das mitologias mais engenhosas dos quadrinhos modernos. Em seis edições cheias de energia verde, tensão com o Batman, ação com a Liga da Justiça e o retorno triunfal de todos os Lanternas humanos (Hal, John Stewart, Guy Gardner e Kyle), a Tropa renasce das cinzas.", "Esta minissérie é o trampolim direto para a fase longa de Geoff Johns no Ato 3. Quando terminar a edição #6, você vai querer emendar imediatamente na saga das Tropas Coloridas!"], "watchFor": "Repare em como cada Lanterna humano cria construtos diferentes com o anel conforme sua personalidade: Kyle como artista, John como arquiteto, Guy como brigão explosivo e Hal com precisão de piloto de caça."}, {"order": 38, "id": "MV-17", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Thor / Vingadores", "titlePt": "Thor: O Carniceiro dos Deuses & A Bomba Divina", "titleEn": "Thor: God of Thunder — The God Butcher & Godbomb", "year": "2012–2013", "issues": "Thor: God of Thunder #1–#11", "creators": "Jason Aaron & Esad Ribić", "priority": "obrigatorio", "prereqs": [], "epigraph": "“Qual é a utilidade de um deus que nunca responde às preces?”", "preface": ["Se você achava que conhecia Gorr, o Carniceiro dos Deuses, pelo cinema, prepare-se para uma revelação: nos quadrinhos, a saga original de Jason Aaron e Esad Ribić não tem nada de comédia — é uma fantasia épica sombria, monumental e pesada como um álbum de heavy metal mitológico.", "A narrativa se desenrola simultaneamente em três épocas distintas: o jovem Thor viking, arrogante e ainda indigno do Mjolnir; o Thor Vingador no presente, investigando um rastro macabro de deuses assassinados pelo cosmos; e o velho Rei Thor, no fim dos tempos, último sobrevivente de uma Asgard em ruínas. Os três precisam se unir contra o único mortal cuja dor o transformou no exterminador de divindades.", "A arte pintada de Esad Ribić é de cair o queixo em cada página — neve, sangue, raios e galáxias inteiras. Em onze edições impecáveis, esta é facilmente uma das maiores sagas modernas da Marvel."], "watchFor": "Admire a construção do vilão Gorr: ele é aterrorizante não só pela Necroespada, mas porque sua revolta filosófica contra a indiferença dos deuses faz o próprio Thor duvidar de si mesmo."}, {"order": 39, "id": "MV-11", "publisher": "Marvel", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Demolidor", "titlePt": "Demolidor: Amarelo", "titleEn": "Daredevil: Yellow", "year": "2001–2002", "issues": "Daredevil: Yellow #1–#6", "creators": "Jeph Loeb & Tim Sale", "priority": "bonus", "prereqs": ["MV-05", "MV-10"], "epigraph": "“Meu pai costumava dizer: Murdock, nunca desista. E eu vesti as cores dele no peito.”", "preface": ["Antes de mergulharmos no trovão apocalíptico de O Cavaleiro das Trevas e Watchmen, nada melhor do que um abraço nostálgico de Jeph Loeb e Tim Sale. Companheiro espiritual de Homem-Aranha: Azul, Demolidor: Amarelo mostra um Matt Murdock escrevendo cartas para Karen Page enquanto relembra os dias luminosos em que vestia seu primeiro uniforme amarelo e vermelho — feito com o roupão de boxe do pai.", "Enquanto O Homem Sem Medo e A Queda de Murdock mostram o lado brutal e sombrio da Cozinha do Inferno, Amarelo lembra que o Demolidor também nasceu da esperança, do amor por Karen e da amizade leal e hilária com Foggy Nelson no início do escritório Nelson & Murdock.", "É uma leitura suave, elegante e cheia de coração, com a arte sombreada inconfundível de Tim Sale iluminada por tons dourados."], "watchFor": "Note o contraste delicioso entre o Demolidor jovem, falastrão e acrobático do uniforme amarelo e o vigilante endurecido que você já conheceu — a mesma alma, em estações diferentes da vida."}, {"order": 40, "id": "DC-11", "publisher": "DC", "act": 2, "actTitle": "Ato 2 — As Obras-Primas de Cada Herói", "nucleus": "Batman", "titlePt": "Batman: O Cavaleiro das Trevas", "titleEn": "Batman: The Dark Knight Returns", "year": "1986", "issues": "Batman: The Dark Knight Returns #1–#4", "creators": "Frank Miller & Klaus Janson", "priority": "obrigatorio", "prereqs": ["DC-02", "DC-09"], "epigraph": "“Isso aqui não é um lamaçal. É uma mesa de operações. E eu sou o cirurgião.”", "preface": ["Chegamos ao fecho monumental do Ato 2 — e a uma das duas obras que, em 1986, arrancaram os quadrinhos de super-heróis da prateleira infantil e os colocaram nas páginas literárias dos maiores jornais do mundo. Esqueça a cronologia tradicional: O Cavaleiro das Trevas é um futuro alternativo feroz, satírico e inesquecível.", "Bruce Wayne tem 55 anos e está aposentado há uma década. Gotham apodrece sob uma onda de calor, a gangue dos Mutantes e o cinismo de uma TV sensacionalista. Até que o morcego dentro da mente de Bruce exige sair novamente — desencadeando o retorno do Coringa, o surgimento de uma nova Robin inesquecível (Carrie Kelley) e o confronto definitivo contra um Superman a serviço do governo americano.", "A arte crua, nervosa e cinética de Frank Miller (com as cores revolucionárias de Lynn Varley) pulsa como eletricidade. Ler O Cavaleiro das Trevas agora, depois de conhecer o Batman clássico e o Superman luminoso, é o preparo perfeito para o nosso Interlúdio logo a seguir."], "watchFor": "Repare no uso genial das telas de TV em quadros minúsculos comentando as ações do Batman — uma sátira afiada da mídia que parece mais atual hoje do que em 1986."}, {"order": 41, "id": "BN-01", "publisher": "Bônus", "act": 2.5, "actTitle": "Interlúdio — A Desconstrução do Mito", "nucleus": "Obra-Prima Atemporal (DC)", "titlePt": "Watchmen", "titleEn": "Watchmen", "year": "1986–1987", "issues": "Watchmen #1–#12", "creators": "Alan Moore & Dave Gibbons", "priority": "obrigatorio", "prereqs": ["DC-11"], "epigraph": "“Quem vigia os vigilantes?”", "preface": ["Faça uma pausa solene. Você acaba de chegar ao Everest da nona arte. Eleito pela revista Time um dos 100 melhores romances em língua inglesa do século XX (o único quadrinho na lista!), Watchmen é a razão exata pela qual esperamos você concluir os Atos 1 e 2 antes de abri-lo.", "Por quê? Porque Watchmen não é apenas um mistério policial brilhante sobre o assassinato de um ex-super-herói às vésperas da Terceira Guerra Mundial — é uma autópsia cirúrgica de tudo o que você acabou de amar sobre super-heróis. O que realmente motivaria alguém a vestir uma fantasia para bater em criminosos? O que aconteceria com a geopolítica mundial se existisse de verdade um único ser com poderes de deus (Doutor Manhattan)?", "A arquitetura de Alan Moore e Dave Gibbons é quase sobrenatural: cada capítulo usa uma grade rígida de 9 quadros, inclui documentos, diários e recortes fictícios no final e conta até uma HQ de piratas dentro da HQ que espelha a mente dos personagens. Leia devagar, saboreando cada detalhe — Watchmen recompensa toda atenção que você der a ela."], "watchFor": "Não pule os textos em prosa (trechos de livros, laudos psicológicos e cartas) ao final de cada capítulo! Eles escondem pistas cruciais e enriquecem absurdamente o mistério central."}, {"order": 42, "id": "BN-02", "publisher": "Bônus", "act": 2.5, "actTitle": "Interlúdio — A Desconstrução do Mito", "nucleus": "Obra-Prima Atemporal (DC)", "titlePt": "Reino do Amanhã", "titleEn": "Kingdom Come", "year": "1996", "issues": "Kingdom Come #1–#4", "creators": "Mark Waid & Alex Ross", "priority": "obrigatorio", "prereqs": ["DC-01", "DC-12", "BN-01"], "epigraph": "“E vi descer do céu um anjo trazendo na mão a chave do abismo…”", "preface": ["Se Watchmen (1986) desmontou os super-heróis peça por peça e mergulhou os anos 90 em uma onda de anti-heróis violentos e cínicos, Reino do Amanhã (1996) foi a resposta majestosa e apaixonada de Mark Waid e Alex Ross dizendo: “Nós ainda precisamos acreditar no que há de melhor em nós.”", "Em um futuro próximo, o Superman se exilou após o público escolher um novo vigilante brutal que mata seus inimigos. Sem os ícones clássicos, uma nova geração de meta-humanos irresponsáveis transforma o mundo em campo de batalha — forçando um Superman grisalho, uma Mulher-Maravilha endurecida e um Batman envelhecido (em um exoesqueleto!) a retornarem para evitar o Apocalipse.", "Narrado pelo pastor humano Norman McCay guiado pelo Espectro (em um paralelo arrepiante com o Livro do Apocalipse) e inteiramente pintado em guache fotorrealista por Alex Ross, Reino do Amanhã é a maior ópera visual da história da DC. Ler isso logo depois de Watchmen é uma experiência filosófica inesquecível."], "watchFor": "Dê zoom nas multidões pintadas por Alex Ross! Elas estão lotadas de homenagens escondidas a décadas de personagens da DC — e o desfecho emocional de Norman McCay é simplesmente sublime."}, {"order": 43, "id": "BN-03", "publisher": "Bônus", "act": 2.5, "actTitle": "Interlúdio — A Desconstrução do Mito", "nucleus": "Elseworld (DC)", "titlePt": "Superman: Entre a Foice e o Martelo", "titleEn": "Superman: Red Son", "year": "2003", "issues": "Superman: Red Son #1–#3", "creators": "Mark Millar, Dave Johnson & Kilian Plunkett", "priority": "recomendado", "prereqs": ["DC-03", "DC-12"], "epigraph": "“E se o foguete de Krypton tivesse caído doze horas antes — no coração da União Soviética?”", "preface": ["A premissa mais brilhante já criada na linha Elseworlds da DC cabe em uma única frase: o foguete do bebê Kal-El chega à Terra com doze horas de diferença e, em vez de pousar em uma fazenda do Kansas, cai em uma fazenda coletiva da Ucrânia soviética nos anos 1930.", "Em três edições longas e deliciosamente inteligentes, Mark Millar acompanha a Guerra Fria inteira reescrita ao redor do “Campeão do Povo Trabalhador” — trazendo versões memoráveis de um Lex Luthor gênio americano encarregado pela CIA de derrotar o Superman soviético, uma Mulher-Maravilha aliada e um Batman anarquista de gorro russo (o lendário Batmankoff!).", "O que impede a obra de ser apenas uma piada histórica é a pergunta séria no centro dela: até onde um ser perfeitamente bem-intencionado pode ir tentando consertar o mundo sem tirar a liberdade humana? E prepare-se: a última página guarda uma das maiores reviravoltas de ficção científica dos quadrinhos."], "watchFor": "Preste atenção na famosa frase de Lex Luthor dentro de um bilhete de uma única sentença — é um dos golpes psicológicos mais geniais já escritos contra o Superman."}, {"order": 44, "id": "BN-04", "publisher": "Bônus", "act": 2.5, "actTitle": "Interlúdio — A Desconstrução do Mito", "nucleus": "Obra-Prima Independente", "titlePt": "Astro City: Vida na Cidade Grande", "titleEn": "Kurt Busiek's Astro City: Life in the Big City", "year": "1995–1996", "issues": "Kurt Busiek's Astro City (Vol. 1) #1–#6", "creators": "Kurt Busiek & Brent Anderson (capas: Alex Ross)", "priority": "bonus", "prereqs": ["MV-01"], "epigraph": "“No sonho dele, ele está voando — não para salvar ninguém, apenas porque o vento é bom.”", "preface": ["Antes de mergulharmos nas grandes fases longas do Ato 3, aceite este pequeno tesouro cult como presente de encerramento do Interlúdio. Criada por Kurt Busiek (de Marvels) com capas pintadas por Alex Ross, Astro City é um universo próprio que funde o senso de maravilha da DC com a humanidade da Marvel.", "Neste primeiro volume de seis histórias fechadas, você passa um dia exaustivo na pele do Samaritano (um análogo do Superman que nunca tem um segundo de descanso para apenas voar por prazer), acompanha um repórter de jornal investigando uma heroína misteriosa e descobre o cotidiano surreal de quem mora em uma cidade onde invasões alienígenas atrasam o metrô.", "A edição #1 (“Nos Sonhos”) ganhou todos os prêmios possíveis da indústria e é frequentemente citada como a melhor história avulsa de super-heróis dos anos 90. Uma carta de amor pura ao gênero."], "watchFor": "Leia o primeiro capítulo ('In Dreams') sem distrações — em apenas 22 páginas, Busiek captura toda a solidão e toda a alegria de ter superpoderes."}, {"order": 45, "id": "DC-21", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Batman", "titlePt": "Batman por Scott Snyder & Greg Capullo", "titleEn": "Batman by Scott Snyder & Greg Capullo (New 52)", "year": "2011–2016", "issues": "Batman (Vol. 2) #1–#51 (essenciais: #1–#11, #13–#17, #21–#33, #35–#40)", "creators": "Scott Snyder & Greg Capullo", "priority": "obrigatorio", "prereqs": ["DC-07", "DC-09"], "epigraph": "“Cuidado com a Corte das Corujas, que vigia o tempo todo…”", "preface": ["Bem-vindo ao Ato 3 — a era das grandes jornadas autorais longas, onde um roteirista e um desenhista ficam anos no comando de um herói construindo uma saga inesquecível! E não existe abertura mais viciante do que o Batman de Scott Snyder e Greg Capullo.", "Começando já no capítulo 1 com a obra-prima moderna A Corte das Corujas, Snyder apresenta um conceito de terror psicológico genial: Bruce Wayne sempre acreditou conhecer cada tijolo de Gotham — até descobrir que uma sociedade secreta ancestral controla a cidade das sombras há séculos, com seus próprios assassinos imortais, os Garras.", "Depois da Corte, a fase emenda no retorno horripilante do Coringa (Morte da Família), em uma origem moderna vibrante e colorida (Ano Zero) e no clímax apocalíptico Fim de Jogo. A química entre o roteiro de suspense de Snyder e a arte expressiva, dinâmica e brutal de Capullo fez desta a maior fase moderna do Batman."], "watchFor": "Na sequência do Labirinto das Corujas (edição #5), repare no truque genial de diagramação das páginas — você vai precisar literalmente girar o tablet de ponta-cabeça para ler junto com a desorientação do Batman!"}, {"order": 46, "id": "MV-22", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Demolidor", "titlePt": "Demolidor por Brian Michael Bendis & Alex Maleev", "titleEn": "Daredevil by Brian Michael Bendis & Alex Maleev", "year": "2001–2006", "issues": "Daredevil (Vol. 2) #26–#81", "creators": "Brian Michael Bendis & Alex Maleev", "priority": "obrigatorio", "prereqs": ["MV-10"], "epigraph": "“MANCHETE DO DIA: MATT MURDOCK É O DEMOLIDOR.”", "preface": ["Prepare-se para uma das maiores fases autorais da história inteira da Marvel — uma série policial noir tão tensa, madura e implacável que parece ter sido escrita pela HBO na era de Ouro de Família Soprano e The Wire.", "Logo no início, Brian Michael Bendis joga uma granada no colo de Matt Murdock: um agente do FBI desesperado vende a identidade secreta do Demolidor para um tabloide, que estampa o rosto de Matt na primeira página de Nova York. E o mais brilhante? Em vez de usar magia ou um truque barato para apagar o segredo na edição seguinte, Bendis obriga Matt a viver sob os holofotes, processos, emboscadas e paranoia por mais de cinquenta edições!", "A arte sombreada e fotográfica de Alex Maleev transforma a Cozinha do Inferno em um pesadelo chuvoso inesquecível. Matt toma decisões cada vez mais radicais (incluindo declarar a si mesmo o novo “Rei do Crime” para proteger seu bairro!) em uma espiral dramática de tirar o fôlego."], "watchFor": "O gancho final da edição #81 é lendário — e se você ficar viciado demais para parar, a continuação imediata feita por Ed Brubaker (#82–#119) mantém exatamente o mesmo nível altíssimo!"}, {"order": 47, "id": "DC-23", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Mulher-Maravilha", "titlePt": "Mulher-Maravilha por Brian Azzarello & Cliff Chiang", "titleEn": "Wonder Woman by Brian Azzarello & Cliff Chiang (New 52)", "year": "2011–2014", "issues": "Wonder Woman (Vol. 4) #1–#35", "creators": "Brian Azzarello & Cliff Chiang", "priority": "obrigatorio", "prereqs": ["DC-04"], "epigraph": "“Zeus desapareceu — e os deuses do Olimpo estão em guerra pelo trono.”", "preface": ["Imagine um thriller de fantasia sombria com a intriga familiar de Game of Thrones, o visual estiloso de uma animação de luxo e um roteiro 100% fechado em 35 edições sem depender de nenhum outro gibi da DC. Essa é a aclamada fase de Brian Azzarello e Cliff Chiang na Mulher-Maravilha.", "Tudo começa quando Diana decide proteger Zola, uma jovem mortal grávida de Zeus — o que coloca instantaneamente a fúria vingativa de Hera, o oportunismo de Apolo, a crueldade de Strife (Conflito) e os segredos sombrios do Olimpo em seu caminho. Cada deus grego aqui tem um design genial e inesquecível (espere até ver Hades e Poseidon!).", "Com zero crossovers atrapalhando e uma narrativa redondinha do primeiro ao último capítulo, é uma das leituras mais viciantes, modernas e estilosas de toda a DC no século XXI."], "watchFor": "Aprecie os designs criativos de Cliff Chiang para os deuses — em vez de túnicas brancas genéricas, cada divindade reflete visualmente seu domínio (como Ares, retratado como um velho exausto com pés ensanguentados)."}, {"order": 48, "id": "MV-23", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "X-Men", "titlePt": "Novos X-Men → Surpreendentes X-Men", "titleEn": "New X-Men → Astonishing X-Men", "year": "2001–2008", "issues": "New X-Men #114–#154 → Astonishing X-Men (Vol. 3) #1–#24 + Giant-Size #1", "creators": "Grant Morrison & Frank Quitely → Joss Whedon & John Cassaday", "priority": "obrigatorio", "prereqs": ["MV-12", "MV-13"], "epigraph": "“Eles não são mais uma minoria escondida — os mutantes são a próxima geração, e o mundo está apavorado.”", "preface": ["Se os anos 80 dos X-Men pertencem a Chris Claremont, os anos 2000 pertencem a esta dobradinha histórica imbatível. Primeiro, em Novos X-Men (2001), Grant Morrison chutou a porta da Mansão Xavier: trocou os uniformes coloridos por jaquetas de couro preto, transformou a escola em um campus vibrante cheio de jovens mutantes esquisitos, elevou Emma Frost ao protagonismo e trouxe ideias de ficção científica radicais (como o massacre de Genosha e a vilã Cassandra Nova).", "Logo em seguida, em Surpreendentes X-Men (2004), Joss Whedon e o saudoso John Cassaday pegam o bastão diretamente de Morrison para entregar o bloco mais divertido, emocionante e cinematográfico dos X-Men modernos: Ciclope finalmente brilhando como líder estratégico genial, Wolverine afiadíssimo, Kitty Pryde no coração da história e um retorno inesperado que vai fazer você vibrar no sofá.", "Juntas, essas duas fases formam uma ponte perfeita entre os X-Men clássicos dos anos 80 e o futuro revolucionário de Krakoa."], "watchFor": "Em Surpreendentes X-Men, preste atenção na química cômica e afiada entre Emma Frost e Kitty Pryde — e prepare-se para uma das páginas mais épicas de toda a história do Ciclope ('Eu quero esta coisa fora do meu gramado')."}, {"order": 49, "id": "DC-24", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Flash", "titlePt": "Flash por Geoff Johns", "titleEn": "The Flash by Geoff Johns", "year": "2000–2005", "issues": "The Flash (Vol. 2) #164–#225 (destaques: Blitz #197–#200 e Guerra de Galeria #220–#225)", "creators": "Geoff Johns & Scott Kolins", "priority": "recomendado", "prereqs": ["DC-19"], "epigraph": "“Em Keystone e Central City, até os vilões têm um código — e um único objetivo: fazer o Flash melhorar.”", "preface": ["Logo após a era de ouro de Mark Waid, um jovem roteirista chamado Geoff Johns assumiu a revista do Flash — e provou que estava nascendo o grande arquiteto da DC dos anos 2000. O grande trunfo de Johns aqui foi olhar para os vilões operários de Central City (Capitão Frio, Mestre dos Espelhos, Mago do Tempo, Trapaceiro) e transformá-los na melhor galeria de vilões com código de honra dos quadrinhos.", "Em vez de quererem destruir o mundo, os membros da Galeria de Vilões são ladrões profissionais que não matam crianças, respeitam o Flash como adversário e vivem em uma relação quase de cidade pequena com Wally West. Até que um novo inimigo — Hunter Zolomon, o Zoom — entra em cena com uma lógica distorcida e aterrorizante: fazer o Flash sofrer tragédias reais para torná-lo um herói melhor.", "O arco Blitz (#197–#200) é uma obra-prima de tensão absoluta, e Guerra de Galeria (#220–#225) entrega um clímax frenético que fecha o ciclo de Wally West com chave de ouro."], "watchFor": "Repare na construção lenta da amizade entre Wally e o perfilador do FBI Hunter Zolomon ao longo das edições iniciais — isso faz a virada de Blitz doer muito mais."}, {"order": 50, "id": "MV-21", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Capitão América", "titlePt": "Capitão América por Ed Brubaker", "titleEn": "Captain America by Ed Brubaker", "year": "2005–2011", "issues": "Captain America (Vol. 5) #1–#50 + #600–#619 (destaque inicial: O Soldado Invernal #1–#14)", "creators": "Ed Brubaker & Steve Epting", "priority": "obrigatorio", "prereqs": ["MV-06"], "epigraph": "“Quem diabos é Bucky?”", "preface": ["Durante décadas havia uma regra sagrada nos quadrinhos americanos: “ninguém fica morto para sempre, exceto o Tio Ben e o Bucky Barnes”. Em 2005, Ed Brubaker quebrou essa regra — e fez isso com tamanha genialidade que sua história virou instantaneamente um clássico eterno e a base direta do melhor filme do Capitão América nos cinemas.", "Esqueça qualquer visão simplista de propaganda patriótica: o Capitão América de Ed Brubaker e Steve Epting é um thriller de espionagem política impecável, cheio de conspirações da Guerra Fria, assassinatos da KGB, agentes duplos, Caveira Vermelha manipulando a economia global e a sombra gelada de um assassino fantasma com braço biônico chamado Soldado Invernal.", "Dica de ouro de cronologia: leia tranquilamente até a edição #21 agora (ou até o fim se não resistir!), mas saiba que a partir da edição #22–#25 a fase se entrelaça diretamente com Guerra Civil (que está te esperando no Ato 4, no #66) — resultando em uma das edições mais chocantes da história da Marvel!"], "watchFor": "Aprecie a atmosfera de filme de espionagem dos anos 70 desenhada por Steve Epting — sombras densas, inverno europeu e sequências de luta corpo a corpo brutais com o escudo."}, {"order": 51, "id": "DC-26", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Liga da Justiça", "titlePt": "Liga da Justiça por Grant Morrison", "titleEn": "JLA by Grant Morrison", "year": "1997–2000", "issues": "JLA #1–#41 (continuando a partir de Nova Ordem Mundial #1–#4)", "creators": "Grant Morrison & Howard Porter", "priority": "recomendado", "prereqs": ["DC-17"], "epigraph": "“Quando os deuses do Olimpo moderno se reúnem na Lua, as ameaças precisam ser do tamanho do universo.”", "preface": ["Você já provou o gostinho inicial desta fase em Nova Ordem Mundial (#1–#4). Agora é hora de mergulhar no restante da jornada de Grant Morrison na Liga da Justiça — um festival ininterrupto de ideias gigantescas que redefiniu o que significa uma revista de super-equipe.", "Em cada arco, Morrison dobra a aposta: uma guerra civil no Céu com anjos rebeldes, Lex Luthor montando uma Liga da Injustiça impiedosa, o Superman em sua forma elétrica azul enfrentando um anjo de energia, e a obra-prima Rocha das Eras (#10–#15), onde a Liga viaja a um futuro apocalíptico conquistado por Darkseid — preparando elementos que ecoam até em Crise Final!", "É pura aventura de escala cósmica com ritmo de cinema, onde cada um dos sete membros tem momentos gloriosos de brilhar como lenda viva."], "watchFor": "Destaque absoluto para 'Rocha das Eras' (#10–#15) e o encerramento 'A Terceira Guerra Mundial' (#36–#41), onde a Liga inteira convoca literalmente toda a humanidade para lutar ao seu lado."}, {"order": 52, "id": "MV-25", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Vingadores / Urbano", "titlePt": "Gavião Arqueiro por Matt Fraction & David Aja", "titleEn": "Hawkeye by Matt Fraction & David Aja", "year": "2012–2015", "issues": "Hawkeye (Vol. 4) #1–#22", "creators": "Matt Fraction & David Aja", "priority": "recomendado", "prereqs": [], "epigraph": "“Isso parece ruim.” — Clint Barton, cinco segundos antes de cair de outro prédio.", "preface": ["No meio de fases épicas sobre deuses, conspirações e guerras cósmicas, nada mais refrescante do que esta joia premiadíssima que conquistou o coração de leitores do mundo inteiro. A premissa de Matt Fraction e David Aja é irresistivelmente simples: o que Clint Barton — o único Vingador sem superpoderes, que só tem um arco, algumas flechas e vários hematomas — faz nos seis dias da semana em que não está salvando o planeta?", "Ele tenta proteger o prédio simples no Brooklyn onde mora contra mafiosos russos de agasalho esportivo (“Irmão!”), adota um golden retriever caolho viciado em pizza (o lendário Pizza Dog), se mete em encrencas absurdas com sua brilhante parceira jovem Kate Bishop e tenta desesperadamente colocar a própria vida nos trilhos.", "O design gráfico minimalista e retrô de David Aja é uma aula de linguagem dos quadrinhos (incluindo uma edição inteira narrada apenas pelo ponto de vista olfativo e visual do cachorro, e outra em linguagem de sinais!). Humor, coração e estilo puro — você vai devorar em poucos dias."], "watchFor": "Repare na edição #11 ('Pizza Is My Business'), narrada 100% pela perspectiva do cachorro Lucky usando ícones visuais — uma das experiências mais criativas da história moderna da Marvel."}, {"order": 53, "id": "DC-22", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Lanterna Verde", "titlePt": "Lanterna Verde por Geoff Johns", "titleEn": "Green Lantern by Geoff Johns", "year": "2005–2013", "issues": "Green Lantern (Vol. 4) #1–#67 (inclui A Guerra dos Anéis) + Vol. 5 #1–#20", "creators": "Geoff Johns, Ivan Reis, Doug Mahnke & equipe", "priority": "obrigatorio", "prereqs": ["DC-05", "DC-20"], "epigraph": "“Você tem a capacidade de superar um grande medo… mas o que acontece quando o universo inteiro conhece a luz das outras emoções?”", "preface": ["Prepare-se para uma das maiores epopeias espaciais já concebidas em qualquer mídia. Durante quase uma década, Geoff Johns transformou o Lanterna Verde — que antes era um herói de segundo escalão em vendas — no epicentro criativo da DC Comics, criando uma mitologia cósmica capaz de rivalizar com Star Wars.", "Partindo diretamente de Renascimento, você verá Sinestro fundar sua própria Tropa Amarela do Medo em A Guerra dos Anéis (Sinestro Corps War) — uma guerra intergaláctica de tirar o fôlego — e descobrirá que o verde da Força de Vontade é apenas uma das sete cores do Espectro Emocional: Raiva (Vermelho), Avareza (Laranja), Medo (Amarelo), Esperança (Azul), Compaixão (Índigo) e Amor (Safira Estrela).", "Dica de ouro de leitura: leia tudo até a edição #42 antes de chegar a A Noite Mais Densa (no Ato 4, #68) e depois volte para saborear a segunda metade até o final emocionante na edição #20 dos Novos 52. Uma das conclusões mais satisfatórias da história das HQs!"], "watchFor": "Aproveite a arte espetacular do brasileiro Ivan Reis e de Doug Mahnke nas batalhas espaciais — cada Tropa tem seu próprio juramento poético e uma filosofia única."}, {"order": 54, "id": "MV-24", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Quarteto Fantástico", "titlePt": "Quarteto Fantástico por Jonathan Hickman", "titleEn": "Fantastic Four & FF by Jonathan Hickman", "year": "2009–2012", "issues": "Dark Reign: FF #1–#5, Fantastic Four #570–#588, FF #1–#23, Fantastic Four #600–#611", "creators": "Jonathan Hickman, Dale Eaglesham & Steve Epting", "priority": "obrigatorio", "prereqs": ["MV-19", "MV-20"], "epigraph": "“Conserte tudo.”", "preface": ["Guarde bem este nome: Jonathan Hickman. O que você está prestes a abrir não é apenas a melhor fase moderna do Quarteto Fantástico — é o Ato 1 de uma catedral narrativa de sete anos que culminará no grande clímax da Marvel neste guia (Guerras Secretas, no #72).", "Tudo começa com Reed Richards construindo uma ponte entre dimensões para tentar “consertar tudo” — e encontrando o Conselho Interdimensional de Reeds, versões alternativas de si mesmo que sacrificaram suas famílias para salvar seus mundos. A partir daí, Hickman costura cidades secretas, o futuro dos filhos gênios Franklin e Valeria, a aliança improvável com o Doutor Destino e uma guerra cósmica contra Celestiais e Galactus.", "Mas não se engane pelos gráficos de ficção científica brilhantes: o segredo que faz os leitores chorarem no final desta fase é que, no fundo, cada equação cósmica aqui é sobre o amor de uma família que se recusa a abrir mão um do outro."], "watchFor": "Fique de olho em três palavras que vão arrepiar você quando voltarem anos depois na trama: 'Para mim, meu Galactus.' E não pule a edição muda histórica sobre a perda de um membro da família."}, {"order": 55, "id": "DC-25", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Superman", "titlePt": "Superman: Renascimento por Peter J. Tomasi & Patrick Gleason", "titleEn": "Superman by Peter J. Tomasi & Patrick Gleason (Rebirth)", "year": "2016–2018", "issues": "Superman (Vol. 4) #1–#45", "creators": "Peter J. Tomasi & Patrick Gleason", "priority": "recomendado", "prereqs": ["DC-03", "DC-12"], "epigraph": "“O mundo inteiro precisa do Superman — mas um garoto de dez anos precisa apenas do pai.”", "preface": ["Depois de décadas de tentativas de deixar o Superman mais “sombrio” ou “descolado”, Peter J. Tomasi e Patrick Gleason descobriram em 2016 a atualização mais genial e emocionante possível para o maior herói do mundo: transformá-lo em pai.", "Morando em uma fazenda tranquila no interior com Lois Lane, Clark Kent agora precisa ensinar seu filho de 10 anos, Jon Kent, não apenas a controlar a visão de calor e o superpulo que estão despertando, mas o que significa ter caráter, humildade e coragem. E, claro, quando Jon faz amizade (ou melhor, rivalidade hilária!) com Damian Wayne, o filho rabugento do Batman, nasce a melhor dupla jovem da DC moderna.", "É pura alegria, aventura vibrante e ternura sincera — um respiro luminoso antes de encararmos os terrores e os eventos gigantes que vêm a seguir."], "watchFor": "Não perca a edição da feira da cidade ('Black Dawn' e o especial na feira do condado) — um retrato inesquecível de Clark, Lois e Jon simplesmente tentando ter uma noite normal em família."}, {"order": 56, "id": "MV-26", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Hulk", "titlePt": "O Imortal Hulk por Al Ewing", "titleEn": "The Immortal Hulk", "year": "2018–2021", "issues": "Immortal Hulk #1–#50", "creators": "Al Ewing & Joe Bennett", "priority": "recomendado", "prereqs": ["MV-16"], "epigraph": "“Você pode atirar em Bruce Banner. Pode enterrá-lo. Mas quando o sol se põe, a Porta Verde se abre.”", "preface": ["Se alguém te dissesse que uma das maiores obras-primas de terror dos quadrinhos modernos é uma revista do Incrível Hulk, você acreditaria? Pois em 2018 Al Ewing e o ilustrador brasileiro Joe Bennett voltaram às raízes góticas do personagem (Frankenstein, O Médico e o Monstro) e criaram o maior fenômeno crítico da Marvel na última década.", "A nova regra é aterrorizante: Bruce Banner não pode mais morrer permanentemente. Se ele morrer de dia, ao cair da noite ele se levanta como o “Hulk do Diabo” — uma personalidade fria, inteligente, sarcástica e implacável que não quer mais fugir do mundo humano, mas julgar quem abusa do poder.", "Misturando terror corporal grotesco, teologia sombria, crítica social afiada e um estudo brilhante sobre as múltiplas personalidades de Bruce Banner, O Imortal Hulk prova que mesmo personagens com 60 anos podem renascer de forma arrepiante."], "watchFor": "Admire as capas pintadas hipnóticas de Alex Ross em todas as 50 edições e o conceito filosófico da 'Porta Verde' — um mistério cósmico-infernal que amarra cada arco até a edição #50."}, {"order": 57, "id": "DC-27", "publisher": "DC", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "Batman", "titlePt": "Batman por Grant Morrison", "titleEn": "Batman by Grant Morrison", "year": "2006–2013", "issues": "Batman #655–#683, Batman and Robin #1–#16, Return of Bruce Wayne #1–#6, Batman Incorporated", "creators": "Grant Morrison, Andy Kubert, Frank Quitely & equipe", "priority": "bonus", "prereqs": ["DC-09", "DC-11"], "epigraph": "“Batman e Robin nunca morrem.”", "preface": ["Este é o grande quebra-cabeça autoral do Batman — ambicioso, surreal, emocionante e absolutamente único. Quando Grant Morrison assumiu o Cavaleiro das Trevas em 2006, decidiu fazer uma aposta ousada: tratar literalmente TODA a história publicada do Batman desde 1939 (incluindo as histórias psicodélicas dos anos 50!) como memórias reais de um único homem brilhante e obcecado.", "É aqui que nasce Damian Wayne (o filho arrogante e letal de Bruce com Talia al Ghul), aqui que surge a conspiração satânica da Luva Negra que tenta destruir a mente de Bruce em Batman R.I.P., e aqui que acompanhamos a dupla inesquecível de Dick Grayson como o novo Batman sorridente ao lado de Damian como o Robin rabugento — desenhada pelo gênio Frank Quitely!", "Dica de leitura: o arco Batman R.I.P. (#676–#681) conecta-se diretamente a Crise Final (no #71). Mesmo que você leia esta fase como bônus avançado, ela vai expandir sua mente sobre o que um quadrinho de super-herói pode fazer."], "watchFor": "A fase de Batman & Robin (#1–#16) invertendo a dinâmica tradicional — um Batman leve e acrobático (Dick) tentando domesticar um Robin sombrio e violento (Damian) — é pura genialidade."}, {"order": 58, "id": "MV-27", "publisher": "Marvel", "act": 3, "actTitle": "Ato 3 — As Grandes Fases Autorais (Runs)", "nucleus": "X-Men", "titlePt": "Dinastia X / Potências de X", "titleEn": "House of X / Powers of X", "year": "2019", "issues": "House of X #1–#6 + Powers of X #1–#6 (intercaladas na ordem oficial)", "creators": "Jonathan Hickman, Pepe Larraz & R.B. Silva", "priority": "obrigatorio", "prereqs": ["MV-23"], "epigraph": "“Enquanto vocês dormiam, o mundo mudou.”", "preface": ["Encerramos o Ato 3 com o maior terremoto criativo dos X-Men desde 1975. Em 2019, Jonathan Hickman chegou aos mutantes com duas minisséries gêmeas de seis edições que devem ser lidas intercaladas (HoX #1 → PoX #1 → HoX #2 → PoX #2… seguindo a lista impressa no fim de cada revista) — e em doze capítulos explodiu a mente de todos os leitores da Marvel.", "Cansados de serem caçados e massacrados em cada linha do tempo, Charles Xavier, Magneto e quase todos os mutantes da Terra (heróis e antigos vilões juntos!) declaram independência e fundam uma nação soberana na ilha viva de Krakoa — oferecendo à humanidade remédios milagrosos em troca de reconhecimento diplomático, enquanto guardam um segredo que muda toda a história dos X-Men desde a década de 60.", "Com arte estonteante de Pepe Larraz e do brasileiro R.B. Silva, além de páginas de dados dignas de ficção científica de luxo, Dinastia X / Potências de X é o auge absoluto dos quadrinhos modernos de super-heróis."], "watchFor": "Preste atenção especial à edição House of X #2 ('As Dez Vidas de Moira X') — é amplamente considerada uma das melhores edições individuais de quadrinhos do século XXI!"}, {"order": 59, "id": "DC-28", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC (Multiverso)", "titlePt": "Crise nas Infinitas Terras", "titleEn": "Crisis on Infinite Earths", "year": "1985–1986", "issues": "Crisis on Infinite Earths #1–#12", "creators": "Marv Wolfman & George Pérez", "priority": "obrigatorio", "prereqs": ["DC-01", "DC-17"], "epigraph": "“Mundos viverão. Mundos morrerão. E o universo jamais será o mesmo.”", "preface": ["Chegamos ao Ato 4 — a arena das grandes sagas épicas que unem dezenas de heróis e mudam editoras inteiras! E nenhuma saga merece abrir este ato mais do que a mãe de todas elas: Crise nas Infinitas Terras, o evento monumental de 1985 que literalmente inventou o formato de megassaga crossover nos quadrinhos.", "Para celebrar seus 50 anos (e simplificar décadas de realidades paralelas confusas), a DC decidiu fazer o impensável: desencadear o Antimonitor, uma entidade de antimatéria que devora universos inteiros um após o outro, forçando literalmente cada herói e vilão de todas as Terras paralelas a lutar juntos no fim dos tempos.", "Vá preparado com a mentalidade certa: o texto de 1985 é denso, dramático e cheio de personagens — mas a escala cósmica, a arte sobre-humana de George Pérez (que desenhava cem personagens diferentes em uma única página!) e dois sacrifícios heroicos históricos na #7 e na #8 tornam esta leitura um rito de passagem sagrado para qualquer fã da DC."], "watchFor": "Lembra lá do Ato 1 quando Wally West falava sobre o sacrifício lendário de Barry Allen? A edição #8 desta saga é finalmente onde você testemunha esse momento eterno!"}, {"order": 60, "id": "MV-28", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Cósmico)", "titlePt": "Desafio Infinito (+ Em Busca de Poder / Thanos Quest)", "titleEn": "The Infinity Gauntlet (+ Thanos Quest)", "year": "1991 / 1990", "issues": "Thanos Quest #1–#2 + The Infinity Gauntlet #1–#6", "creators": "Jim Starlin, George Pérez & Ron Lim", "priority": "obrigatorio", "prereqs": ["MV-19"], "epigraph": "“Com um único estalo de dedos, metade da vida no universo simplesmente deixou de existir.”", "preface": ["Todo o planeta conhece o estalo de Thanos pelos filmes da Marvel — mas nos quadrinhos originais de 1991, criados pelo pai do Titã Louco, Jim Starlin, a história é ainda mais grandiosa, estranha, filosófica e operística.", "Comece pelas duas edições do prólogo Thanos Quest: em vez de apenas sair batendo em todo mundo, você acompanha Thanos derrotando cada Ancião do Universo na base da astúcia pura para reunir as seis Joias do Infinito. Então abra Desafio Infinito #1 — onde o estalo não é o final do filme, mas apenas o ponto de partida! A partir daí, Adam Warlock, o Surfista Prateado, os heróis sobreviventes da Terra e até as próprias entidades cósmicas (Eternidade, Galactus, Morte) marcham em uma carga suicida contra um deus apaixonado pela Morte.", "George Pérez (o mesmo gênio de Crise nas Infinitas Terras!) desenha a primeira metade da saga e Ron Lim fecha com batalhas espaciais inesquecíveis. É pura mitologia cósmica dos anos 90 no seu apogeu."], "watchFor": "Observe o arco psicológico fascinante de Thanos na conclusão: a maior fraqueza de alguém que se torna onipotente não é a força dos Vingadores, mas algo escondido dentro de seu próprio subconsciente."}, {"order": 61, "id": "DC-29", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC", "titlePt": "Crise de Identidade", "titleEn": "Identity Crisis", "year": "2004", "issues": "Identity Crisis #1–#7", "creators": "Brad Meltzer & Rags Morales", "priority": "recomendado", "prereqs": ["DC-18"], "epigraph": "“Todo super-herói tem uma identidade secreta por um único motivo: proteger quem espera em casa.”", "preface": ["Diferente das grandes batalhas espaciais, Crise de Identidade é um thriller policial íntimo, tenso e profundamente polêmico que sacudiu a DC em 2004 — e serve como o estopim emocional direto para Crise Infinita.", "Quando Sue Dibny, a esposa querida do Homem-Elástico, é assassinada dentro de seu apartamento trancado sem deixar rastros, o pânico se espalha por toda a comunidade heroica: se um assassino sabe onde moram as famílias dos heróis, ninguém está seguro. A investigação desesperada acaba desenterrando um segredo vergonhoso do passado da Liga da Justiça que destrói a confiança entre Batman, Superman e seus velhos aliados.", "É uma obra sombria e divisiva, mas impossível de largar — com destaque para o duelo inacreditável da Liga inteira contra o Exterminador e para o drama humano dos pais e esposas por trás das máscaras."], "watchFor": "Repare na conexão direta com Liga da Justiça: Torre de Babel (`#31`) — aqui você descobre uma razão ainda mais profunda e amarga para a paranoia crescente do Batman."}, {"order": 62, "id": "MV-30", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Era Bendis)", "titlePt": "Vingadores: A Queda → Novos Vingadores → Dinastia M", "titleEn": "Avengers Disassembled → New Avengers → House of M", "year": "2004–2005", "issues": "Avengers #500–#503 + Finale → New Avengers #1–#10 → House of M #1–#8", "creators": "Brian Michael Bendis, David Finch & Olivier Coipel", "priority": "obrigatorio", "prereqs": ["MV-18", "MV-23"], "epigraph": "“Chega de mutantes.”", "preface": ["Aqui começa o grande arco seriado que definiu a Marvel moderna nos anos 2000 — uma sequência de dominós caindo um atrás do outro sob a batuta de Brian Michael Bendis que vai culminar em Guerra Civil, Invasão Secreta e O Cerco.", "Tudo começa no pior dia da história da equipe em Vingadores: A Queda, quando um colapso trágico destrói a Mansão e separa os heróis. Meses depois, uma fuga em massa da prisão de supervilões A Balsa força Capitão América e Homem de Ferro a montar os Novos Vingadores — pela primeira vez trazendo os maiores astros populares (Homem-Aranha, Wolverine, Luke Cage e Mulher-Aranha) para a equipe principal!", "E então explode Dinastia M: em um surto de dor, a Feiticeira Escarlate reescreve toda a realidade em um mundo governado por Magneto e pelos mutantes, onde cada herói vive seu desejo mais profundo — até que o despertar desse sonho termina com três palavras sussurradas que mudam os X-Men para sempre."], "watchFor": "Aproveite a arte luxuosa de Olivier Coipel em Dinastia M e note como o destino de Wanda Maximoff aqui serviu de inspiração emocional direta para WandaVision."}, {"order": 63, "id": "DC-30", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC (Multiverso)", "titlePt": "Crise Infinita", "titleEn": "Infinite Crisis", "year": "2005–2006", "issues": "Infinite Crisis #1–#7", "creators": "Geoff Johns, Phil Jimenez, George Pérez & Ivan Reis", "priority": "obrigatorio", "prereqs": ["DC-28", "DC-29"], "epigraph": "“Quando tudo se perdeu? Quando os heróis deixaram de confiar uns nos outros?”", "preface": ["Exatamente vinte anos depois de Crise nas Infinitas Terras, Geoff Johns escreveu a continuação direta que trouxe todo aquele legado épico para a velocidade e o impacto visual do século XXI. Se Crise de Identidade abriu as feridas dentro da Liga, Crise Infinita despeja sal e fogo nelas.", "Enquanto a Trindade (Superman, Batman e Mulher-Maravilha) está no pior momento de desconfiança mútua de sua história, sobreviventes esquecidos da Crise original de 1985 — incluindo o Superman original da Era de Ouro e um jovem Superboy-Prime completamente corrompido — rompem a barreira da realidade acreditando que o universo moderno se tornou sombrio demais e precisa ser substituído.", "É um espetáculo de ação monumental, metalinguagem sobre a própria história da DC e redenção emocionante para a Trindade — com a arte de quatro mestres unidos em batalhas que atravessam Metrópolis e o cosmos."], "watchFor": "A tensão filosófica entre o Superman clássico de 1938 e o Superman moderno é o coração da saga — e prepare-se para uma participação inesquecível da Família Flash no momento mais desesperador."}, {"order": 64, "id": "MV-29", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Cósmico)", "titlePt": "Aniquilação", "titleEn": "Annihilation", "year": "2006–2007", "issues": "Prologue, minisséries (Nova, Silver Surfer, Super-Skrull, Ronan) e Annihilation #1–#6", "creators": "Keith Giffen, Dan Abnett & Andy Lanning", "priority": "recomendado", "prereqs": ["MV-28"], "epigraph": "“Enquanto a Terra briga por uma lei de registro, a galáxia inteira está sendo exterminada.”", "preface": ["Muitos fãs de longa data guardam um segredo precioso: o melhor evento da Marvel em 2006 não aconteceu na Terra — aconteceu no espaço profundo, enquanto todos os holofotes estavam virados para Guerra Civil. Aniquilação é a maior ópera espacial de guerra que a Marvel já produziu.", "Das profundezas da Zona Negativa emerge a Onda de Aniquilação, liderada pelo insetoide tirano Aniquilador, dizimando impérios inteiros (Xandar, a Tropa Nova, o Império Skrull) em questão de dias. Sem Vingadores nem X-Men por perto para ajudar, o destino do cosmos cai nas costas de um grupo improvável: o sobrevivente Richard Rider (Nova), Peter Quill (Senhor das Estrelas), Drax, Gamora, Ronan o Acusador, Super-Skrull, Surfista Prateado e até Thanos.", "Além de ser uma guerra espacial tensa, brutal e emocionante do início ao fim, foi exatamente aqui (e em sua sequência *Aniquilação: A Conquista*) que nasceu a equipe moderna dos Guardiões da Galáxia que conquistaria o cinema anos depois!"], "watchFor": "A evolução de Richard Rider (Nova) de herói novato assustado até general de guerra cósmica — incluindo um discurso épico contra o Aniquilador — é de aplaudir de pé."}, {"order": 65, "id": "DC-31", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC", "titlePt": "52", "titleEn": "52", "year": "2006–2007", "issues": "52 #1–#52", "creators": "Geoff Johns, Grant Morrison, Greg Rucka & Mark Waid", "priority": "recomendado", "prereqs": ["DC-30"], "epigraph": "“Um ano inteiro sem Superman. Sem Batman. Sem Mulher-Maravilha. Quem vai segurar o céu?”", "preface": ["A premissa de 52 parece uma loucura editorial que jamais deveria ter dado certo — e acabou se tornando um dos maiores milagres criativos dos quadrinhos americanos. Logo após Crise Infinita, Superman, Batman e Mulher-Maravilha decidem tirar um ano sabático para se reconectar com sua humanidade.", "A DC então trancou quatro dos maiores roteiristas da história (Geoff Johns, Grant Morrison, Greg Rucka e Mark Waid) na mesma sala para escrever uma série semanal em tempo real: 52 edições cobrindo 52 semanas do Universo DC sem a Trindade! Os protagonistas são heróis subestimados que ganham profundidade inesquecível: Gladiador Dourado, Homem-Elástico, Aço, Renée Montoya (Questão), Batwoman e o trágico tirano Adão Negro.", "Você vai rir, vai se emocionar, vai se surpreender com mistérios que se amarram perfeitamente lá na semana 52 — e vai terminar amando o universo inteiro da DC muito além dos seus três medalhões."], "watchFor": "O arco da policial Renée Montoya ao lado do detetive sem rosto Questão (escrito por Greg Rucka) e a transformação do fanfarrão Gladiador Dourado em herói verdadeiro são puro ouro narrativo."}, {"order": 66, "id": "MV-31", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Era Bendis)", "titlePt": "Guerra Civil", "titleEn": "Civil War", "year": "2006–2007", "issues": "Civil War #1–#7 (tie-ins chave: Amazing Spider-Man #529–#538 e Captain America #22–#25)", "creators": "Mark Millar & Steve McNiven", "priority": "obrigatorio", "prereqs": ["MV-21", "MV-30"], "epigraph": "“De que lado você está?”", "preface": ["Talvez o evento mais famoso da Marvel no século XXI — e muito maior em escala do que a adaptação cinematográfica. Quando um grupo de jovens heróis descuidados provoca acidentalmente uma tragédia devastadora em Stamford, o governo americano aprova a Lei de Registro de Super-Humanos: todo mascarado deve revelar sua identidade secreta e virar agente federal, ou será caçado como fora da lei.", "De um lado, Tony Stark (Homem de Ferro) e Reed Richards defendem o registro como a única maneira de evitar algo ainda pior. Do outro, Steve Rogers (Capitão América) se recusa a transformar heróis em soldados do governo e lidera a resistência clandestina. No meio do fogo cruzado está Peter Parker, tomando a decisão mais chocante de toda a sua história em frente às câmeras de TV.", "A arte cinematográfica absurdamente detalhada de Steve McNiven faz cada página parecer um pôster de cinema. Leia os tie-ins recomendados do Homem-Aranha e do Capitão América junto — eles entregam o peso emocional que eleva Guerra Civil a clássico moderno."], "watchFor": "Os tie-ins do Homem-Aranha (#529–#538) são sensacionais para sentir o dilema de Peter entre Tony Stark e Steve Rogers — e o epílogo em Captain America #25 vai deixar você sem chão!"}, {"order": 67, "id": "MV-32", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Hulk)", "titlePt": "Hulk Contra o Mundo", "titleEn": "World War Hulk", "year": "2007", "issues": "World War Hulk #1–#5", "creators": "Greg Pak & John Romita Jr.", "priority": "recomendado", "prereqs": ["MV-16", "MV-31"], "epigraph": "“Eu não vim por um sussurro. Eu vim para fazê-los pagar.”", "preface": ["Lembra de Planeta Hulk lá no #36, quando os Illuminati exilaram o Gigante Esmeralda no espaço? Pois bem: logo após os destroços de Guerra Civil, uma gigantesca nave de guerra alienígena aparece nos céus de Manhattan — e na proa dela, mais forte, mais inteligente e mais furioso do que jamais esteve na história da Marvel, está o Hulk.", "Em cinco edições explosivas desenhadas com peso brutal por John Romita Jr., o Hulk dá 24 horas para Nova York ser evacuada e marcha metodicamente contra cada um dos responsáveis por sua tragédia: Raio Negro, Homem de Ferro (em sua Hulkbuster!), Quarteto Fantástico, Doutor Estranho e até os X-Men. E o melhor? Pela primeira vez, você quase torce para o Hulk vencer!", "Pura catarse, ação em escala tectônica e um desfecho comovente que fecha perfeitamente a duologia iniciada em Sakaar."], "watchFor": "O embate no Madison Square Garden transformado em arena de gladiadores — e o confronto final contra o Sentinela (o ser mais poderoso da Terra) — são espetáculos puros de adrenalina."}, {"order": 68, "id": "DC-32", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC (Lanterna Verde)", "titlePt": "A Noite Mais Densa", "titleEn": "Blackest Night", "year": "2009–2010", "issues": "Blackest Night #0–#8 + Green Lantern (Vol. 4) #43–#52", "creators": "Geoff Johns & Ivan Reis", "priority": "obrigatorio", "prereqs": ["DC-22", "DC-30"], "epigraph": "“A carne ergue-se. Os mortos levantam-se. A Noite Mais Densa chegou.”", "preface": ["Todas as profecias sussurradas desde Lanterna Verde: Origem Secreta (#09) e toda a construção das Tropas Coloridas na fase de Geoff Johns (#53) deságuam nesta tempestade apocalíptica. Em A Noite Mais Densa, anéis negros descem sobre todos os cemitérios do universo — ressuscitando heróis e vilões mortos como Lanternas Negros implacáveis que se alimentam das emoções dos vivos.", "O que poderia ser apenas “super-heróis contra zumbis” vira, nas mãos de Geoff Johns e do brasileiro Ivan Reis, um épico emocionante sobre luto, memória e esperança: Hal Jordan e o recém-retornado Barry Allen precisam liderar não só a Liga da Justiça, mas todas as sete Tropas do Espectro Emocional lutando lado a lado pela primeira vez contra a própria Morte.", "Visualmente, é um dos eventos mais deslumbrantes já produzidos pela DC — páginas duplas repletas de luz multicolorida rasgando a escuridão absoluta."], "watchFor": "Leia as edições de Green Lantern (#43–#52) intercaladas com Blackest Night (#0–#8) — elas funcionam como os bastidores indispensáveis das Tropas Coloridas durante a batalha final!"}, {"order": 69, "id": "MV-33", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (Era Bendis)", "titlePt": "Invasão Secreta → O Cerco", "titleEn": "Secret Invasion → Siege", "year": "2008–2010", "issues": "Secret Invasion #1–#8 → Siege #1–#4", "creators": "Brian Michael Bendis, Leinil Francis Yu & Olivier Coipel", "priority": "obrigatorio", "prereqs": ["MV-30", "MV-31"], "epigraph": "“Em quem você confia quando até seu melhor amigo pode ser um impostor?”", "preface": ["O grandioso fechamento da Era Bendis nos Vingadores! Em Invasão Secreta, uma descoberta chocante paralisa os heróis já divididos pós-Guerra Civil: durante anos, alienígenas metamorfos Skrulls se infiltraram nos cargos mais altos da Terra — inclusive substituindo heróis queridos sem que ninguém desconfiasse. Ninguém sabe em quem confiar enquanto Nova York entra em estado de sítio.", "Mas a verdadeira genialidade está na consequência: quem dispara o tiro decisivo diante das câmeras do mundo inteiro e se torna o novo diretor da segurança nacional (substituindo a S.H.I.E.L.D. e montando seus próprios “Vingadores Sombrios” de vilões disfarçados) é ninguém menos que Norman Osborn, o Duende Verde! Esse período — o Reinado Sombrio — explode em O Cerco (#1–#4), quando Osborn comete o erro fatal de invadir Asgard flutuando sobre Oklahoma.", "O Cerco traz um dos momentos mais catárticos de toda a Marvel: depois de seis anos divididos desde A Queda e Guerra Civil, Capitão América, Homem de Ferro e Thor finalmente erguem o escudo, a armadura e o martelo juntos outra vez!"], "watchFor": "Repare na cena gloriosa de O Cerco em que a trindade clássica dos Vingadores se reúne sob o céu de Asgard — se você acompanhou desde o #62, esse quadro vai dar vontade de aplaudir!"}, {"order": 70, "id": "DC-33", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC (Flash)", "titlePt": "Ponto de Ignição", "titleEn": "Flashpoint", "year": "2011", "issues": "Flashpoint #1–#5", "creators": "Geoff Johns & Andy Kubert", "priority": "obrigatorio", "prereqs": ["DC-19", "DC-24"], "epigraph": "“Quebre a barreira do som e você cria um estrondo sônico. Quebre a barreira do tempo… e você quebra o mundo.”", "preface": ["Cinco edições rápidas, elétricas e emocionais que mudaram o rosto da DC Comics para toda uma geração. Barry Allen acorda em sua mesa na polícia científica em um mundo estranhamente errado: sua mãe — assassinada quando ele era criança — está viva, ele não tem seus poderes de Flash, a Liga da Justiça nunca existiu, o Superman desapareceu e a Europa está sendo destruída em uma guerra apocalíptica entre a Mulher-Maravilha e Aquaman.", "Pior: o Batman deste mundo não é Bruce Wayne — é Thomas Wayne, um pai amargurado e violento que sobreviveu ao beco do crime onde seu filho morreu. Para salvar a realidade, Barry precisa convencer esse Batman sombrio a ajudá-lo a recriar o acidente do raio… e encarar a escolha mais dolorosa de sua vida.", "Leitura fluida de uma tarde só, muito superior a qualquer adaptação — e com uma carta entregue nas páginas finais que faz até os leitores mais durões lacrimejarem."], "watchFor": "Guarde o lenço para a cena final na Batcaverna com a carta de Thomas Wayne — é facilmente um dos epílogos mais emocionantes já escritos na DC."}, {"order": 71, "id": "DC-34", "publisher": "DC", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento DC (Multiverso)", "titlePt": "Crise Final", "titleEn": "Final Crisis", "year": "2008–2009", "issues": "Final Crisis #1–#7 + Final Crisis: Superman Beyond #1–#2", "creators": "Grant Morrison, J.G. Jones & Doug Mahnke", "priority": "bonus", "prereqs": ["DC-26", "DC-27", "DC-30"], "epigraph": "“O dia em que o Mal venceu.”", "preface": ["Deixamos Crise Final como o último degrau da trilha DC de propósito: esta não é uma saga de pancadaria comum — é uma sinfonia metafísica, densa, estranha e monumental de Grant Morrison sobre o que acontece quando o próprio conceito do Mal (Darkseid) cai sobre a realidade e arrasta o universo inteiro para dentro de um buraco negro.", "Não tenha medo se a primeira leitura exigir calma: Morrison escreve como um cineasta de ficção científica autoral, saltando entre a morte de um Novo Deus, a disseminação viral da Equação Antivida pela internet, o confronto lendário entre Batman e Darkseid (onde Bruce quebra sua regra mais sagrada “uma única vez”!), e Superman viajando além da realidade em Superman Beyond #1–#2 (obrigatório ler entre as edições #5 e #6!).", "Depois de 33 obras da DC no seu currículo, você tem todas as chaves para decifrar esta obra-prima hipnótica — o fechamento grandioso da sua jornada pela editora das lendas."], "watchFor": "Leia Final Crisis: Superman Beyond #1–#2 obrigatoriamente entre Final Crisis #5 e #6! Sem essas duas edições, você perde a metade mais alucinante do clímax cósmico do Superman."}, {"order": 72, "id": "MV-34", "publisher": "Marvel", "act": 4, "actTitle": "Ato 4 — O Clímax: Grandes Sagas & Eventos", "nucleus": "Evento Marvel (A Saga de Hickman)", "titlePt": "A Saga do Multiverso de Hickman → Guerras Secretas (2015)", "titleEn": "Avengers / New Avengers / Infinity → Secret Wars (2015)", "year": "2012–2015", "issues": "Avengers (Vol. 5) #1–#44, New Avengers (Vol. 3) #1–#33, Infinity #1–#6 → Secret Wars (2015) #1–#9", "creators": "Jonathan Hickman, Jerome Opeña, Steve Epting & Esad Ribić", "priority": "obrigatorio", "prereqs": ["MV-24"], "epigraph": "“Tudo morre.”", "preface": ["A joia da coroa. O ápice absoluto da narrativa interligada da Marvel no século XXI — e o grande desfecho épico da sua jornada na Casa das Ideias. Tudo o que Jonathan Hickman semeou lá atrás em Quarteto Fantástico (#54) desabrocha aqui em duas séries irmãs que se espelham perfeitamente.", "Em Vingadores (Vol. 5), Capitão América e Homem de Ferro expandem a equipe para enfrentar ameaças cósmicas grandiosas (incluindo a guerra contra Thanos e os Construtores em Infinito). Enquanto isso, nas sombras de Novos Vingadores (Vol. 3), os Illuminati — Pantera Negra, Reed Richards, Tony Stark, Doutor Estranho, Namor, Fera e Raio Negro — descobrem um horror indizível: o Multiverso inteiro está morrendo em colisões entre Terras paralelas chamadas Incursões. Para salvar a nossa Terra, seria preciso destruir outra Terra inocente.", "Quando o relógio finalmente chega a zero e o Multiverso inteiro acaba, apenas um ser consegue salvar os fragmentos da existência em um planeta retalhado chamado Mundo Bélico: o Doutor Destino, agora Deus Imperador. O embate final entre Reed Richards e Victor Von Doom em Guerras Secretas #1–#9 (com arte pintada divina de Esad Ribić) é o desfecho mais perfeito que a Marvel já escreveu."], "watchFor": "Leia Avengers e New Avengers intercalados (há ordens simples de leitura online ou pelos volumes 'Tempo Esgotado / Time Runs Out'). O confronto moral entre Steve Rogers e Tony Stark antes do fim do mundo é de arrepiar."}, {"order": 73, "id": "BN-05", "publisher": "Bônus", "act": 5, "actTitle": "Epílogo — Além das Duas Gigantes", "nucleus": "Saga Independente Fechada (Image Comics)", "titlePt": "Invencível", "titleEn": "Invincible", "year": "2003–2018", "issues": "Invincible #1–#144 (Série Completa)", "creators": "Robert Kirkman, Cory Walker & Ryan Ottley", "priority": "bonus", "prereqs": [], "epigraph": "“Pense, Mark! O que você terá depois de quinhentos anos?”", "preface": ["Parabéns — você atravessou 72 marcos históricos e agora domina Marvel e DC como um verdadeiro veterano! E existe uma única forma perfeita de celebrar essa formatura: abrir Invencível, o épico de 144 edições de Robert Kirkman, Cory Walker e Ryan Ottley que responde à pergunta que todo leitor de Marvel e DC faz um dia.", "Qual pergunta? “Como seria se existisse um universo inteiro de super-heróis — com todo o coração do Homem-Aranha, toda a grandeza cósmica do Superman e dos Lanternas Verdes e todas as guerras dos Vingadores — mas escrito por um único autor, com começo, meio e FIM definitivos, onde personagens envelhecem, cicatrizes ficam e nenhuma morte é desfeita por editorial?”", "A jornada de Mark Grayson, filho do maior herói da Terra (Omni-Man), começa leve e adolescente, explode em uma reviravolta inesquecível logo nos primeiros volumes e cresce até se tornar a saga mais emocionante, brutal, surpreendente e satisfatória do século XXI. Uma homenagem final perfeita a tudo o que você amou nesta jornada."], "watchFor": "Não se engane pelo traço colorido e limpo do começo! Como toda a sua leitura até aqui te ensinou, os quadrinhos adoram subverter expectativas — e o último volume (#144) entrega um encerramento que Marvel e DC jamais podem dar a seus heróis eternos."}];
+
+    const ACT_DESCRIPTIONS = {
+      1: "12 portas de entrada perfeitas — alternando DC e Marvel em pares temáticos para você absorver o DNA das duas editoras desde o dia 1.",
+      2: "28 obras-primas autocontidas e arcos históricos de cada pilar (Batman, Aranha, Superman, X-Men, Demolidor, Liga, Vingadores e mais).",
+      2.5: "O momento exato para ler os 4 gigantes que desconstroem e celebram os arquétipos de super-heróis — com impacto máximo após o Ato 2.",
+      3: "14 grandes fases autorais longas (runs) que definiram o século XXI nas duas editoras e preparam o terreno emocional para os eventos finais.",
+      4: "Os 14 maiores eventos e crises de Marvel e DC em ordem cronológica interna rigorosa — culminando em Crise Final e Guerras Secretas.",
+      5: "A celebração final fora do duopólio: uma saga de super-herói completa com começo, meio e fim definitivos."
+    };
+
+    const PRIO_LABEL = {
+      obrigatorio: "🔴 Obrigatório",
+      recomendado: "🟡 Recomendado",
+      bonus: "🟢 Bônus"
+    };
+
+    const BASE_STORAGE_KEY = "ordem_suprema_marvel_dc_v1";
+    const PROFILES_INDEX_KEY = "ordem_suprema_profiles_v1";
+
+    function slugifyProfile(name) {
+      return String(name || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "padrao";
+    }
+
+    function loadProfilesIndex() {
+      try {
+        const raw = localStorage.getItem(PROFILES_INDEX_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return { active: "padrao", profiles: [{ id: "padrao", name: "Principal" }] };
+    }
+
+    let profileIndex = loadProfilesIndex();
+
+    // Check URL parameter ?perfil=...
+    (function initProfileFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramName = params.get("perfil");
+        if (paramName && paramName.trim()) {
+          const cleanName = paramName.trim().slice(0, 32);
+          const slug = slugifyProfile(cleanName);
+          if (!profileIndex.profiles.some(p => p.id === slug)) {
+            profileIndex.profiles.push({ id: slug, name: cleanName });
+          }
+          profileIndex.active = slug;
+          localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(profileIndex));
+        }
+      } catch (e) {}
+    })();
+
+    function saveProfilesIndex() {
+      try {
+        localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(profileIndex));
+      } catch (e) {}
+    }
+
+    function getStorageKey() {
+      return profileIndex.active === "padrao"
+        ? BASE_STORAGE_KEY
+        : `${BASE_STORAGE_KEY}::profile::${profileIndex.active}`;
+    }
+
+    function getActiveProfile() {
+      return profileIndex.profiles.find(p => p.id === profileIndex.active) || profileIndex.profiles[0];
+    }
+
+    let state = loadState();
+    let filters = {
+      search: "",
+      publisher: "all",
+      act: "all",
+      priority: "all",
+      status: "all"
+    };
+    let activeOrder = null;
+
+    const byId = new Map(COMICS.map(c => [c.id, c]));
+    const byOrder = new Map(COMICS.map(c => [c.order, c]));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            read: parsed.read || {},
+            fav: parsed.fav || {},
+            rating: parsed.rating || {},
+            notes: parsed.notes || {},
+            theme: parsed.theme || "dark"
+          };
+        }
+      } catch (e) {}
+      return { read: {}, fav: {}, rating: {}, notes: {}, theme: "dark" };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getStorageKey(), JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function updateProfileButton() {
+      const p = getActiveProfile();
+      document.getElementById("btnProfile").textContent = `👤 ${p.name}`;
+    }
+
+    function switchProfile(profileId) {
+      if (!profileIndex.profiles.some(p => p.id === profileId)) return;
+      profileIndex.active = profileId;
+      saveProfilesIndex();
+      state = loadState();
+      applyTheme();
+      updateProfileButton();
+      renderAll();
+      renderProfilesModal();
+      showToast(`👤 Perfil ativo: ${getActiveProfile().name}`);
+    }
+
+    function renderProfilesModal() {
+      const box = document.getElementById("profilesList");
+      box.innerHTML = profileIndex.profiles.map(p => {
+        const isCurrent = p.id === profileIndex.active;
+        const key = p.id === "padrao" ? BASE_STORAGE_KEY : `${BASE_STORAGE_KEY}::profile::${p.id}`;
+        let readCount = 0;
+        try {
+          const d = JSON.parse(localStorage.getItem(key) || "{}");
+          readCount = Object.keys(d.read || {}).length;
+        } catch (e) {}
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-radius:12px; background:var(--bg-soft); border:1px solid ${isCurrent ? "var(--gold-border)" : "var(--border)"};">
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">${esc(p.name)} ${isCurrent ? '<span class="badge badge-bn" style="margin-left:6px;">Ativo</span>' : ""}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-family:var(--font-mono);">${readCount} / ${COMICS.length} lidos</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${!isCurrent ? `<button class="btn btn-gold" type="button" style="min-height:34px; padding:5px 12px; font-size:0.8rem;" onclick="switchProfile('${esc(p.id)}')">Usar</button>` : ""}
+              ${p.id !== "padrao" && !isCurrent ? `<button class="icon-btn" type="button" title="Excluir perfil" onclick="deleteProfile('${esc(p.id)}')">🗑️</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteProfile(profileId) {
+      if (profileId === "padrao" || profileId === profileIndex.active) return;
+      if (!confirm("Remover este perfil e o progresso salvo nele?")) return;
+      profileIndex.profiles = profileIndex.profiles.filter(p => p.id !== profileId);
+      saveProfilesIndex();
+      try { localStorage.removeItem(`${BASE_STORAGE_KEY}::profile::${profileId}`); } catch (e) {}
+      renderProfilesModal();
+      showToast("🗑️ Perfil removido.");
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Papel" : "🌙 Escuro";
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pubSlug(pub) {
+      if (pub === "DC") return "dc";
+      if (pub === "Marvel") return "mv";
+      return "bn";
+    }
+
+    function pubBadgeClass(pub) {
+      return "badge-" + pubSlug(pub);
+    }
+
+    function toggleRead(order, fromModal = false) {
+      const c = byOrder.get(order);
+      if (!c) return;
+      const nowRead = !state.read[c.id];
+      if (nowRead) {
+        state.read[c.id] = Date.now();
+        showToast(`✓ #${pad(c.order)} ${c.titlePt} marcado como lido!`);
+      } else {
+        delete state.read[c.id];
+        showToast(`↩ #${pad(c.order)} voltou para pendentes`);
+      }
+      saveState();
+      renderAll();
+      if (fromModal && activeOrder === order) {
+        renderModalContent(order);
+      }
+    }
+
+    function toggleFav(order, fromModal = false) {
+      const c = byOrder.get(order);
+      if (!c) return;
+      if (state.fav[c.id]) {
+        delete state.fav[c.id];
+      } else {
+        state.fav[c.id] = true;
+        showToast(`⭐ ${c.titlePt} adicionado aos favoritos!`);
+      }
+      saveState();
+      renderAll();
+      if (fromModal && activeOrder === order) {
+        renderModalContent(order);
+      }
+    }
+
+    function setRating(order, stars) {
+      const c = byOrder.get(order);
+      if (!c) return;
+      if (state.rating[c.id] === stars) {
+        delete state.rating[c.id];
+      } else {
+        state.rating[c.id] = stars;
+      }
+      saveState();
+      renderAll();
+      if (activeOrder === order) renderModalContent(order);
+    }
+
+    function updateDashboard() {
+      const total = COMICS.length;
+      let readTotal = 0, dcRead = 0, mvRead = 0, bnRead = 0, favCount = 0;
+
+      for (const c of COMICS) {
+        if (state.read[c.id]) {
+          readTotal++;
+          if (c.publisher === "DC") dcRead++;
+          else if (c.publisher === "Marvel") mvRead++;
+          else bnRead++;
+        }
+        if (state.fav[c.id]) favCount++;
+      }
+
+      const pct = Math.round((readTotal / total) * 100);
+      document.getElementById("progressText").textContent = `${readTotal} de ${total} gibis concluídos`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("statDC").textContent = `${dcRead} / 34`;
+      document.getElementById("statMV").textContent = `${mvRead} / 34`;
+      document.getElementById("statBN").textContent = `${bnRead} / 5`;
+      document.getElementById("statFav").textContent = `${favCount}`;
+    }
+
+    function renderSpotlight() {
+      const el = document.getElementById("spotlight");
+      const next = COMICS.find(c => !state.read[c.id]);
+
+      if (!next) {
+        el.innerHTML = `
+          <div class="spotlight-tag">🏆 Jornada Completa — 73 / 73</div>
+          <div class="spotlight-body">
+            <div class="spotlight-info">
+              <h2 class="spotlight-title">Você concluiu a Ordem Suprema da Marvel &amp; DC!</h2>
+              <p class="spotlight-quote">Você atravessou todas as eras, obras-primas, grandes fases e crises das duas maiores editoras da história. Agora os quadrinhos não têm mais segredos para você.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="spotlight-tag">⚡ Sua Próxima Leitura na Ordem Exata • #${pad(next.order)} de 73</div>
+        <div class="spotlight-body">
+          <div class="spotlight-info">
+            <h2 class="spotlight-title">#${pad(next.order)} — ${esc(next.titlePt)}</h2>
+            <div class="spotlight-meta">
+              <span class="badge ${pubBadgeClass(next.publisher)}">${esc(next.publisher)}</span>
+              <span class="badge badge-nucleus">${esc(next.nucleus)}</span>
+              <span class="issues-pill">${esc(next.issues)}</span>
+              <span>${esc(next.creators)} (${esc(next.year)})</span>
+            </div>
+            <p class="spotlight-quote">${esc(next.epigraph)}</p>
+          </div>
+          <div class="spotlight-actions">
+            <button class="btn btn-primary" type="button" onclick="openPreface(${next.order})">📖 Ler Prefácio &amp; Começar</button>
+            <button class="btn btn-success" type="button" onclick="toggleRead(${next.order})">✓ Marcar Lido</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredComics() {
+      const q = filters.search.trim().toLowerCase();
+      return COMICS.filter(c => {
+        if (filters.publisher !== "all" && c.publisher !== filters.publisher) return false;
+        if (filters.act !== "all" && String(c.act) !== filters.act) return false;
+        if (filters.priority !== "all" && c.priority !== filters.priority) return false;
+        if (filters.status === "read" && !state.read[c.id]) return false;
+        if (filters.status === "unread" && state.read[c.id]) return false;
+        if (filters.status === "fav" && !state.fav[c.id]) return false;
+        if (q) {
+          const hay = [
+            `#${pad(c.order)}`, String(c.order), c.id, c.titlePt, c.titleEn,
+            c.nucleus, c.creators, c.issues, c.year, c.publisher
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderList() {
+      const filtered = getFilteredComics();
+      const container = document.getElementById("listContainer");
+      const hasActiveFilter = filters.search || filters.publisher !== "all" || filters.act !== "all" || filters.priority !== "all" || filters.status !== "all";
+
+      document.getElementById("resultsCount").textContent = `Mostrando ${filtered.length} de ${COMICS.length} gibis`;
+      document.getElementById("btnResetFilters").style.display = hasActiveFilter ? "inline-flex" : "none";
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.1rem; margin:0 0 8px; color:var(--text);">Nenhum gibi encontrado com esses filtros.</p>
+            <p style="margin:0;">Tente limpar a busca ou trocar a aba de status.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by act preserving order
+      const groups = [];
+      const groupMap = new Map();
+      for (const c of filtered) {
+        if (!groupMap.has(c.act)) {
+          const g = { act: c.act, actTitle: c.actTitle, items: [] };
+          groupMap.set(c.act, g);
+          groups.push(g);
+        }
+        groupMap.get(c.act).items.push(c);
+      }
+
+      let html = "";
+      for (const g of groups) {
+        const allInAct = COMICS.filter(x => x.act === g.act);
+        const readInAct = allInAct.filter(x => state.read[x.id]).length;
+
+        html += `
+          <section class="act-section">
+            <div class="act-header">
+              <div>
+                <h2 class="act-title">${esc(g.actTitle)}</h2>
+                <p class="act-desc">${esc(ACT_DESCRIPTIONS[g.act] || "")}</p>
+              </div>
+              <span class="act-progress">${readInAct} / ${allInAct.length} lidos</span>
+            </div>
+            <div class="cards-list">
+        `;
+
+        for (const c of g.items) {
+          const isRead = !!state.read[c.id];
+          const isFav = !!state.fav[c.id];
+          const rating = state.rating[c.id] || 0;
+
+          let prereqHtml = "";
+          if (c.prereqs && c.prereqs.length > 0) {
+            const chips = c.prereqs.map(pid => {
+              const target = byId.get(pid);
+              if (!target) return "";
+              const done = !!state.read[pid];
+              return `<button type="button" class="prereq-chip ${done ? "done" : ""}" onclick="jumpToComic(${target.order})" title="Ir para #${pad(target.order)} ${esc(target.titlePt)}">${done ? "✓ " : ""}#${pad(target.order)} ${esc(target.titlePt.split(":")[0])}</button>`;
+            }).join("");
+            prereqHtml = `<div class="card-prereqs"><span>Pré-requisitos:</span>${chips}</div>`;
+          }
+
+          html += `
+            <article class="comic-card pub-${pubSlug(c.publisher)} ${isRead ? "is-read" : ""}" id="comic-${c.order}">
+              <div class="card-left">
+                <span class="order-num">#${pad(c.order)}</span>
+                <button class="check-btn" type="button" onclick="toggleRead(${c.order})" aria-label="Marcar ${esc(c.titlePt)} como lido" title="${isRead ? "Desmarcar lido" : "Marcar como lido"}">
+                  ✓
+                </button>
+              </div>
+
+              <div class="card-main">
+                <div class="card-badges">
+                  <span class="badge ${pubBadgeClass(c.publisher)}">${esc(c.publisher)}</span>
+                  <span class="badge badge-nucleus">${esc(c.nucleus)}</span>
+                  <span class="badge badge-prio-${c.priority}">${PRIO_LABEL[c.priority]}</span>
+                </div>
+                <h3 class="card-title" onclick="openPreface(${c.order})">${esc(c.titlePt)}</h3>
+                <div class="card-en">${esc(c.titleEn)} • ${esc(c.year)}</div>
+                <div class="card-details">
+                  <span class="issues-pill">${esc(c.issues)}</span>
+                  <span>✍️ ${esc(c.creators)}</span>
+                </div>
+                ${prereqHtml}
+              </div>
+
+              <div class="card-actions">
+                <button class="btn btn-gold" type="button" onclick="openPreface(${c.order})">📖 Ler Prefácio</button>
+                <div class="card-mini-row">
+                  ${rating ? `<span class="card-rating-badge">${"★".repeat(rating)}</span>` : ""}
+                  <button class="icon-btn ${isFav ? "fav-active" : ""}" type="button" onclick="toggleFav(${c.order})" title="${isFav ? "Remover favorito" : "Favoritar"}">${isFav ? "★" : "☆"}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        html += `</div></section>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function jumpToComic(order) {
+      let el = document.getElementById(`comic-${order}`);
+      if (!el) {
+        // Reset filters so the target is visible
+        resetFilters();
+        el = document.getElementById(`comic-${order}`);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("highlight-pulse");
+        void el.offsetWidth;
+        el.classList.add("highlight-pulse");
+      }
+    }
+
+    function openPreface(order) {
+      activeOrder = order;
+      renderModalContent(order);
+      document.getElementById("prefaceModal").classList.add("open");
+      document.getElementById("modalBody").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePreface() {
+      document.getElementById("prefaceModal").classList.remove("open");
+      document.body.style.overflow = "";
+      activeOrder = null;
+    }
+
+    function renderModalContent(order) {
+      const c = byOrder.get(order);
+      if (!c) return;
+
+      const isRead = !!state.read[c.id];
+      const isFav = !!state.fav[c.id];
+      const rating = state.rating[c.id] || 0;
+
+      const stripe = document.getElementById("modalStripe");
+      stripe.className = `modal-stripe stripe-${pubSlug(c.publisher)}`;
+
+      document.getElementById("modalKicker").textContent = `Ordem #${pad(c.order)} de 73 • ${c.actTitle}`;
+      document.getElementById("modalTitle").textContent = c.titlePt;
+      document.getElementById("modalSubtitle").textContent = `${c.titleEn} (${c.year}) — ${c.creators}`;
+
+      const prereqBadges = (c.prereqs || []).map(pid => {
+        const t = byId.get(pid);
+        return t ? `<span class="badge badge-nucleus">Pré-req: #${pad(t.order)} ${esc(t.titlePt.split(":")[0])}</span>` : "";
+      }).join("");
+
+      document.getElementById("modalMeta").innerHTML = `
+        <span class="badge ${pubBadgeClass(c.publisher)}">${esc(c.publisher)}</span>
+        <span class="badge badge-nucleus">${esc(c.nucleus)}</span>
+        <span class="badge badge-prio-${c.priority}">${PRIO_LABEL[c.priority]}</span>
+        <span class="issues-pill">${esc(c.issues)}</span>
+        ${prereqBadges}
+      `;
+
+      document.getElementById("modalEpigraph").textContent = c.epigraph;
+      document.getElementById("modalPreface").innerHTML = c.preface.map(p => `<p>${esc(p)}</p>`).join("");
+      document.getElementById("modalWatch").textContent = c.watchFor;
+
+      // Stars
+      let starsHtml = "";
+      for (let i = 1; i <= 5; i++) {
+        starsHtml += `<button class="star-btn ${i <= rating ? "lit" : ""}" type="button" onclick="setRating(${c.order}, ${i})" aria-label="${i} estrelas">${i <= rating ? "★" : "☆"}</button>`;
+      }
+      document.getElementById("modalStars").innerHTML = starsHtml;
+
+      const favBtn = document.getElementById("modalFavBtn");
+      favBtn.textContent = isFav ? "★ Favoritado" : "☆ Favoritar";
+      favBtn.className = isFav ? "btn btn-gold" : "btn";
+      favBtn.style.marginLeft = "auto";
+      favBtn.style.minHeight = "36px";
+      favBtn.style.padding = "6px 12px";
+      favBtn.style.fontSize = "0.82rem";
+      favBtn.onclick = () => toggleFav(c.order, true);
+
+      const noteEl = document.getElementById("modalNote");
+      noteEl.value = state.notes[c.id] || "";
+      noteEl.oninput = () => {
+        const v = noteEl.value.trim();
+        if (v) state.notes[c.id] = noteEl.value;
+        else delete state.notes[c.id];
+        saveState();
+      };
+
+      const toggleBtn = document.getElementById("modalToggleRead");
+      toggleBtn.textContent = isRead ? "✓ Lido (clique para desmarcar)" : "✓ Marcar como Lido";
+      toggleBtn.className = isRead ? "btn btn-success" : "btn btn-primary";
+      toggleBtn.onclick = () => toggleRead(c.order, true);
+
+      const prevBtn = document.getElementById("modalPrev");
+      const nextBtn = document.getElementById("modalNext");
+      prevBtn.disabled = order <= 1;
+      prevBtn.style.opacity = order <= 1 ? "0.4" : "1";
+      nextBtn.disabled = order >= COMICS.length;
+      nextBtn.style.opacity = order >= COMICS.length ? "0.4" : "1";
+    }
+
+    function resetFilters() {
+      filters = { search: "", publisher: "all", act: "all", priority: "all", status: "all" };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("actFilter").value = "all";
+      document.getElementById("prioFilter").value = "all";
+      updatePillStyles();
+      renderList();
+    }
+
+    function updatePillStyles() {
+      document.querySelectorAll("#pubPills .filter-pill").forEach(btn => {
+        btn.className = "filter-pill";
+        if (btn.dataset.pub === filters.publisher) {
+          if (filters.publisher === "DC") btn.classList.add("active-dc");
+          else if (filters.publisher === "Marvel") btn.classList.add("active-mv");
+          else if (filters.publisher === "Bônus") btn.classList.add("active-bn");
+          else btn.classList.add("active");
+        }
+      });
+      document.querySelectorAll("#statusPills .filter-pill").forEach(btn => {
+        btn.className = "filter-pill" + (btn.dataset.status === filters.status ? " active" : "");
+      });
+    }
+
+    function renderAll() {
+      updateDashboard();
+      renderSpotlight();
+      renderList();
+    }
+
+    // Event bindings
+    document.getElementById("btnTheme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    };
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      filters.search = e.target.value;
+      renderList();
+    });
+    document.getElementById("actFilter").addEventListener("change", e => {
+      filters.act = e.target.value;
+      renderList();
+    });
+    document.getElementById("prioFilter").addEventListener("change", e => {
+      filters.priority = e.target.value;
+      renderList();
+    });
+    document.querySelectorAll("#pubPills .filter-pill").forEach(btn => {
+      btn.onclick = () => {
+        filters.publisher = btn.dataset.pub;
+        updatePillStyles();
+        renderList();
+      };
+    });
+    document.querySelectorAll("#statusPills .filter-pill").forEach(btn => {
+      btn.onclick = () => {
+        filters.status = btn.dataset.status;
+        updatePillStyles();
+        renderList();
+      };
+    });
+    document.getElementById("btnResetFilters").onclick = resetFilters;
+
+    // Preface Modal controls
+    document.getElementById("modalClose").onclick = closePreface;
+    document.getElementById("prefaceModal").addEventListener("click", e => {
+      if (e.target.id === "prefaceModal") closePreface();
+    });
+    document.getElementById("modalPrev").onclick = () => {
+      if (activeOrder && activeOrder > 1) {
+        activeOrder--;
+        renderModalContent(activeOrder);
+        document.getElementById("modalBody").scrollTop = 0;
+      }
+    };
+    document.getElementById("modalNext").onclick = () => {
+      if (activeOrder && activeOrder < COMICS.length) {
+        activeOrder++;
+        renderModalContent(activeOrder);
+        document.getElementById("modalBody").scrollTop = 0;
+      }
+    };
+
+    // Profile & Share controls
+    document.getElementById("btnProfile").onclick = () => {
+      renderProfilesModal();
+      document.getElementById("profileModal").classList.add("open");
+    };
+    document.getElementById("profileClose").onclick = () => document.getElementById("profileModal").classList.remove("open");
+    document.getElementById("profileModal").addEventListener("click", e => {
+      if (e.target.id === "profileModal") e.target.classList.remove("open");
+    });
+    document.getElementById("btnAddProfile").onclick = () => {
+      const inp = document.getElementById("newProfileInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      const slug = slugifyProfile(name);
+      if (profileIndex.profiles.some(p => p.id === slug)) {
+        switchProfile(slug);
+      } else {
+        profileIndex.profiles.push({ id: slug, name });
+        saveProfilesIndex();
+        switchProfile(slug);
+      }
+      inp.value = "";
+    };
+    document.getElementById("newProfileInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnAddProfile").click();
+    });
+
+    document.getElementById("btnShare").onclick = async () => {
+      const cleanUrl = window.location.protocol.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : window.location.href;
+      try {
+        if (navigator.share && window.location.protocol.startsWith("http")) {
+          await navigator.share({
+            title: "Ordem Suprema: Marvel & DC",
+            text: "Guia interativo com 73 HQs da Marvel e DC em ordem exata + prefácios sem spoilers:",
+            url: cleanUrl
+          });
+          return;
+        }
+        await navigator.clipboard.writeText(cleanUrl);
+        showToast("🔗 Link limpo copiado! Quem abrir terá progresso próprio.");
+      } catch (e) {
+        prompt("Copie o link abaixo para enviar:", cleanUrl);
+      }
+    };
+
+    // Glossary & Backup Modals
+    document.getElementById("btnGlossary").onclick = () => document.getElementById("glossaryModal").classList.add("open");
+    document.getElementById("glossaryClose").onclick = () => document.getElementById("glossaryModal").classList.remove("open");
+    document.getElementById("glossaryModal").addEventListener("click", e => {
+      if (e.target.id === "glossaryModal") e.target.classList.remove("open");
+    });
+
+    document.getElementById("btnBackup").onclick = () => document.getElementById("backupModal").classList.add("open");
+    document.getElementById("backupClose").onclick = () => document.getElementById("backupModal").classList.remove("open");
+    document.getElementById("backupModal").addEventListener("click", e => {
+      if (e.target.id === "backupModal") e.target.classList.remove("open");
+    });
+
+    document.getElementById("btnExportJson").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progresso_marvel_dc.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("💾 Backup baixado com sucesso!");
+    };
+
+    document.getElementById("fileImportJson").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = {
+            read: imported.read || {},
+            fav: imported.fav || {},
+            rating: imported.rating || {},
+            notes: imported.notes || {},
+            theme: imported.theme || state.theme
+          };
+          saveState();
+          applyTheme();
+          renderAll();
+          document.getElementById("backupModal").classList.remove("open");
+          showToast("✅ Progresso importado com sucesso!");
+        } catch (err) {
+          showToast("❌ Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnClearAll").onclick = () => {
+      if (confirm("Tem certeza que deseja zerar todos os gibis lidos, favoritos e anotações?")) {
+        state = { read: {}, fav: {}, rating: {}, notes: {}, theme: state.theme };
+        saveState();
+        renderAll();
+        document.getElementById("backupModal").classList.remove("open");
+        showToast("🗑️ Progresso zerado.");
+      }
+    };
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closePreface();
+        document.getElementById("glossaryModal").classList.remove("open");
+        document.getElementById("backupModal").classList.remove("open");
+        document.getElementById("profileModal").classList.remove("open");
+      } else if (activeOrder !== null && document.activeElement.tagName !== "TEXTAREA") {
+        if (e.key === "ArrowLeft" && activeOrder > 1) document.getElementById("modalPrev").click();
+        if (e.key === "ArrowRight" && activeOrder < COMICS.length) document.getElementById("modalNext").click();
+      }
+    });
+
+    // Init
+    applyTheme();
+    updateProfileButton();
+    renderAll();
+  </script>
+</body>
+</html>
