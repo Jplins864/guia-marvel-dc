@@ -1140,6 +1140,7 @@
           </p>
         </div>
         <div class="header-actions">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1qGYwsz48z_RHX8A_lz1uQaZmRXb1N8VK" target="_blank" rel="noopener noreferrer" title="Abrir pasta de quadrinhos no Google Drive">📂 Quadrinhos</a>
           <button class="btn" id="btnProfile" type="button" title="Trocar ou criar perfil de leitor">👤 Perfil</button>
           <button class="btn btn-gold" id="btnShare" type="button" title="Copiar link limpo para compartilhar">🔗 Compartilhar</button>
           <button class="btn" id="btnGlossary" type="button">📚 Glossário</button>
@@ -1261,7 +1262,10 @@
       </div>
       <div class="modal-footer">
         <button class="btn" id="modalPrev" type="button">← Anterior</button>
-        <button class="btn btn-primary" id="modalToggleRead" type="button">✓ Marcar como Lido</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1qGYwsz48z_RHX8A_lz1uQaZmRXb1N8VK" target="_blank" rel="noopener noreferrer">📂 Abrir Drive</a>
+          <button class="btn btn-primary" id="modalToggleRead" type="button">✓ Marcar como Lido</button>
+        </div>
         <button class="btn" id="modalNext" type="button">Próximo →</button>
       </div>
     </div>
@@ -1698,6 +1702,7 @@
           </div>
           <div class="spotlight-actions">
             <button class="btn btn-primary" type="button" onclick="openPreface(${next.order})">📖 Ler Prefácio &amp; Começar</button>
+            <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1qGYwsz48z_RHX8A_lz1uQaZmRXb1N8VK" target="_blank" rel="noopener noreferrer">📂 Abrir Drive</a>
             <button class="btn btn-success" type="button" onclick="toggleRead(${next.order})">✓ Marcar Lido</button>
           </div>
         </div>
